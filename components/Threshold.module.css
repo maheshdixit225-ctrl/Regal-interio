@@ -1,0 +1,298 @@
+.hero {
+  --hero-h: max(calc(100svh - var(--header-h) - var(--bar-h)), 764px);
+  --floor-h: 56px;
+  --door-h: calc(var(--hero-h) * 0.51);
+  --door-w: calc(var(--door-h) / 2.1);
+  --case: 12px; /* width of the door casing */
+  position: relative;
+  height: var(--hero-h);
+  overflow: hidden;
+  background: var(--color-oxblood-deep);
+  color: var(--color-cream);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding: 18px var(--margin) 0;
+}
+
+.lead {
+  max-width: 30em;
+  margin-block: 10px 18px;
+}
+
+.floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--floor-h);
+  background: var(--color-oxblood);
+}
+
+.doorway {
+  position: absolute;
+  right: calc(var(--margin) + var(--case) + 8px);
+  bottom: var(--floor-h);
+  width: var(--door-w);
+  height: var(--door-h);
+}
+
+/* The narrowest phones wrap the lead onto a fourth line */
+@media (max-width: 22.5rem) {
+  .hero {
+    --hero-h: max(calc(100svh - var(--header-h) - var(--bar-h)), 820px);
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    --hero-h: max(calc(100svh - var(--header-h) - var(--bar-h)), 600px);
+    --floor-h: calc(var(--hero-h) * 0.17);
+    --door-h: min(calc(var(--hero-h) * 0.74), 84vw);
+    --case: 18px;
+  }
+  .copy {
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--floor-h) + var(--hero-h) * 0.13);
+    width: 45%;
+    padding: 0 0 0 var(--margin);
+  }
+  .lead {
+    max-width: 25em;
+    margin-block: 28px 36px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    --door-h: min(calc(var(--hero-h) * 0.74), 62vw);
+    --case: 22px;
+  }
+  .copy {
+    width: 52%;
+  }
+  .doorway {
+    right: 15%;
+  }
+  .note {
+    bottom: 16px !important;
+  }
+}
+
+@media (min-width: 100rem) {
+  .doorway {
+    right: 19%;
+  }
+}
+
+/* Casing: a flat band, a fine bead at the opening, and a cap over the head */
+.frame {
+  position: absolute;
+  inset: calc(var(--case) * -1) calc(var(--case) * -1) 0;
+  background: color-mix(in srgb, var(--color-oxblood) 55%, var(--color-oxblood-deep));
+  border: solid color-mix(in srgb, var(--color-oxblood) 82%, var(--color-plaster));
+  border-width: 1px 1px 0;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: auto -8px 100%;
+  height: calc(var(--case) * 0.55);
+  background: color-mix(in srgb, var(--color-oxblood) 75%, var(--color-oxblood-deep));
+  border-top: 1px solid color-mix(in srgb, var(--color-oxblood) 72%, var(--color-plaster));
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--case) - 4px) calc(var(--case) - 4px) 0;
+  background: var(--color-oxblood-deep);
+}
+
+.opening {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-walnut);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.leaves {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--door-h) * 1.15);
+  perspective-origin: 42% 46%;
+}
+
+/* A leaf is stiles and rails (the padding and gaps) around three recessed panels */
+.leaf {
+  --m: calc(var(--door-w) * 0.075);
+  position: absolute;
+  inset-block: 0;
+  width: calc(50% + 1.5px); /* overlap at the meeting and hinge edges so no light leaks */
+  display: grid;
+  grid-template-rows: 5fr 1.15fr 3fr;
+  gap: calc(var(--m) * 1.15);
+  padding: calc(var(--m) * 1.25) var(--m) calc(var(--m) * 2);
+  background: var(--color-oxblood);
+  backface-visibility: hidden;
+}
+.left {
+  left: -1px;
+  transform-origin: 0 50%;
+  transform: rotateY(76deg);
+  border-right: 1px solid var(--color-oxblood-deep);
+  animation: open-left 1.9s 0.25s both;
+}
+.right {
+  right: -1px;
+  transform-origin: 100% 50%;
+  transform: rotateY(-76deg);
+  border-left: 1px solid color-mix(in srgb, var(--color-oxblood) 80%, var(--color-plaster));
+  animation: open-right 1.9s 0.25s both;
+}
+
+/* Mitred moulding: each side of the border catches the light differently */
+.panel {
+  position: relative;
+  border: calc(var(--m) * 0.3) solid;
+  border-color:
+    color-mix(in srgb, var(--color-oxblood) 45%, var(--color-oxblood-deep))
+    color-mix(in srgb, var(--color-oxblood) 91%, var(--color-plaster))
+    color-mix(in srgb, var(--color-oxblood) 84%, var(--color-plaster))
+    color-mix(in srgb, var(--color-oxblood) 25%, var(--color-oxblood-deep));
+  background: color-mix(in srgb, var(--color-oxblood) 70%, var(--color-oxblood-deep));
+}
+/* Raised field inside the recess */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--m) * 0.55);
+  border: 1px solid;
+  border-color:
+    color-mix(in srgb, var(--color-oxblood) 82%, var(--color-plaster))
+    var(--color-oxblood-deep)
+    var(--color-oxblood-deep)
+    color-mix(in srgb, var(--color-oxblood) 84%, var(--color-plaster));
+  background: color-mix(in srgb, var(--color-oxblood) 97%, var(--color-plaster));
+}
+
+/* Leaves fall into shade as they turn away from us; the right one faces the wall's dark side */
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-oxblood-deep);
+  opacity: 0.2;
+  animation: shade 1.9s 0.25s var(--ease-door) both;
+}
+.right::after {
+  opacity: 0.5;
+}
+
+.handle {
+  position: absolute;
+  left: calc(var(--m) * 0.36);
+  top: 50%;
+  width: max(3px, calc(var(--m) * 0.2));
+  height: 13%;
+  background: var(--color-gold);
+  border-right: 1px solid var(--color-gold-ink);
+}
+
+/* Light on the floor. The box reaches from the door's right foot far to the left. */
+.light {
+  position: absolute;
+  top: 100%;
+  left: -260%;
+  right: 0;
+  height: var(--floor-h);
+  background: var(--color-plaster);
+  clip-path: polygon(72.2% 0, 100% 0, 74% 100%, 0 100%);
+  animation: spread 1.9s 0.25s both;
+}
+.light svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.light line {
+  stroke: var(--color-gold);
+  stroke-width: 4px;
+}
+
+.note {
+  position: absolute;
+  right: var(--margin);
+  bottom: 6px;
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+/* The latch gives first, then the weight of the door carries it and settles */
+@keyframes open-left {
+  0% {
+    transform: rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  16% {
+    transform: rotateY(6deg);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+}
+@keyframes open-right {
+  0% {
+    transform: rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  16% {
+    transform: rotateY(-6deg);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spread {
+  0% {
+    clip-path: polygon(86.1% 0, 86.1% 0, 37% 100%, 37% 100%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  16% {
+    clip-path: polygon(85.4% 0, 86.8% 0, 39% 100%, 35% 100%);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+}
+
+:global([data-door="open"]) :is(.left, .right, .light),
+:global([data-door="open"]) .leaf::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .left,
+  .right,
+  .light,
+  .leaf::after {
+    animation: none;
+  }
+}
+
+/* The 404 page: the same door, shut */
+.closed .leaf,
+.closed .leaf::after {
+  animation: none;
+  transform: none;
+}
+.closed .leaf::after {
+  opacity: 0;
+}
+.closed .light {
+  display: none;
+}

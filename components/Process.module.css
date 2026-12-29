@@ -1,0 +1,75 @@
+.section {
+  padding-block: 56px 96px;
+  background: var(--color-oxblood);
+  color: var(--color-cream);
+}
+.sticky {
+  display: none;
+}
+.steps {
+  display: grid;
+  gap: 72px;
+  margin-top: 48px;
+}
+.steps h3 {
+  margin-top: 24px;
+}
+.steps li > p {
+  margin-top: 10px;
+  max-width: 34em;
+}
+.own {
+  width: 72%;
+}
+.steps li:nth-child(even) .own {
+  margin-left: auto;
+}
+.number {
+  color: var(--color-gold);
+  padding-right: 0.3em;
+}
+.note {
+  margin-top: 8px;
+  font-size: var(--text-small);
+}
+
+@media (min-width: 64rem) {
+  .section {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-block: 72px 0;
+  }
+  .title {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+  }
+  .sticky {
+    display: block;
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    width: min(100%, calc((100svh - 150px) * 0.6676));
+    margin-bottom: 96px;
+  }
+  .own {
+    display: none;
+  }
+  .steps {
+    grid-column: 7 / span 5;
+    gap: 0;
+    margin-top: 0;
+  }
+  .steps li {
+    min-height: 74svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* Room for the finished photograph to rest before the section ends */
+  .steps li:last-child {
+    margin-bottom: 28svh;
+  }
+}

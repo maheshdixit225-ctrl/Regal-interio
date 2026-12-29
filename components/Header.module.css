@@ -1,0 +1,136 @@
+/* The header keeps its height in the flow and slides up 24px when stuck,
+   so becoming compact never moves the page. */
+.header {
+  position: sticky;
+  top: calc(var(--compact-h) - var(--header-h));
+  z-index: 20;
+  height: var(--header-h);
+  background: var(--color-cream);
+  --compact-h: 60px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 32px;
+  min-height: var(--bar-h);
+  padding-inline: var(--margin);
+  background: var(--color-oxblood-deep);
+  color: var(--color-cream);
+  font-size: var(--text-small);
+  font-style: normal;
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 5px;
+}
+
+.bar a:active {
+  color: var(--color-plaster);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline: var(--margin);
+}
+
+:global([data-compact]) .row {
+  height: var(--compact-h);
+  transform: translateY(calc(var(--header-h) - var(--compact-h)));
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.logo img {
+  width: 196px;
+  height: auto;
+}
+
+.nav {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .header {
+    --compact-h: 68px;
+  }
+
+  .logo img {
+    width: 256px;
+  }
+
+  :global([data-compact]) .logo img {
+    width: 212px;
+  }
+
+  .bar {
+    justify-content: flex-end;
+  }
+}
+
+/* The full row of links needs this much room; narrower screens use the menu */
+@media (min-width: 75rem) {
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 2.2vw, 44px);
+  }
+}
+
+.link,
+.consult {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font-weight: 500;
+}
+
+.link {
+  background: linear-gradient(var(--color-gold), var(--color-gold)) 0 34px / 0 1px no-repeat;
+}
+
+.link:hover {
+  background-size: 100% 1px;
+}
+
+.link:active,
+.consult:active {
+  color: var(--color-oxblood);
+}
+
+/* A text link while the page's own button is in view, the primary button after that.
+   The padding is constant so the row does not shift. */
+.consult {
+  padding-inline: 22px;
+  margin-right: -22px;
+  border-radius: var(--radius-control);
+  color: var(--color-oxblood);
+  background: linear-gradient(var(--color-gold), var(--color-gold)) 22px 34px / calc(100% - 44px) 1px no-repeat;
+}
+
+:global([data-header-button]) .consult {
+  margin-right: 0;
+  background: var(--color-oxblood);
+  color: var(--color-cream);
+}
+
+:global([data-header-button]) .consult:hover,
+:global([data-header-button]) .consult:active {
+  background: var(--color-oxblood-deep);
+}

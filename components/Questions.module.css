@@ -1,0 +1,62 @@
+.section {
+  display: grid;
+  gap: 32px;
+  padding-block: 72px;
+}
+.title {
+  color: var(--color-oxblood);
+}
+.list {
+  border-top: 1px solid var(--color-gold);
+}
+.list details {
+  border-bottom: 1px solid var(--color-gold);
+}
+.list summary {
+  position: relative;
+  padding: 18px 48px 18px 0;
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+.list summary::-webkit-details-marker {
+  display: none;
+}
+.list summary:hover {
+  color: var(--color-oxblood);
+}
+/* A plus that loses its upright when open */
+.list summary::before,
+.list summary::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 17px;
+  height: 1.5px;
+  background: var(--color-oxblood);
+}
+.list summary::after {
+  transform: rotate(90deg);
+}
+.list details[open] summary::after {
+  display: none;
+}
+.list p {
+  max-width: 34em;
+  padding-bottom: 26px;
+}
+@media (min-width: 64rem) {
+  .section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-block: 104px;
+  }
+  .title {
+    grid-column: 1 / span 4;
+  }
+  .list {
+    grid-column: 6 / span 7;
+  }
+}

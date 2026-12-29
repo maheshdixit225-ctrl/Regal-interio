@@ -1,0 +1,155 @@
+.form,
+.panel {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+.panel {
+  width: 100%;
+}
+.panel[hidden] {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.field label,
+.choice legend {
+  font-weight: 500;
+}
+.optional {
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-gold-ink);
+  border-radius: var(--radius-control);
+  color: var(--color-walnut);
+}
+.field textarea {
+  resize: vertical;
+}
+.field :is(input, textarea):hover {
+  border-color: var(--color-walnut);
+}
+.field [aria-invalid] {
+  border: 2px solid var(--color-oxblood);
+}
+
+.error {
+  color: var(--color-oxblood);
+  font-weight: 500;
+  font-size: var(--text-small);
+}
+
+.choice {
+  width: 100%;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.options label {
+  position: relative;
+  cursor: pointer;
+}
+.options input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.options span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 18px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-gold-ink);
+  border-radius: var(--radius-control);
+}
+.options input:hover + span {
+  border-color: var(--color-walnut);
+}
+.options input:checked + span {
+  background: var(--color-oxblood);
+  border-color: var(--color-oxblood);
+  color: var(--color-cream);
+}
+.options input:focus-visible + span {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 3px;
+}
+.field :focus-visible {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 2px;
+}
+
+.pair {
+  display: grid;
+  gap: 28px 20px;
+  width: 100%;
+}
+@media (min-width: 40rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stepTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-gold);
+  color: var(--color-oxblood);
+  outline: none;
+}
+.count {
+  font-family: var(--font-text);
+  font-size: var(--text-small);
+  color: var(--color-walnut);
+}
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.failed,
+.sent {
+  width: 100%;
+  outline: none;
+}
+.failed {
+  padding: 18px 20px;
+  border: 2px solid var(--color-oxblood);
+  background: var(--color-cream);
+}
+.failed a {
+  color: var(--color-oxblood);
+  text-decoration: underline;
+}
+.sent {
+  display: grid;
+  gap: 12px;
+  padding-block: 32px;
+  border-block: 1px solid var(--color-gold);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}

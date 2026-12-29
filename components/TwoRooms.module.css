@@ -1,0 +1,102 @@
+.section {
+  padding-block: 72px 88px;
+}
+.title {
+  color: var(--color-oxblood);
+}
+.rooms {
+  display: grid;
+  gap: 56px;
+}
+.room {
+  position: relative;
+}
+.photo > div {
+  aspect-ratio: 5 / 6 !important;
+}
+.narrow {
+  width: 68%;
+  margin-left: auto;
+}
+.narrow .photo > div {
+  aspect-ratio: 1 / 2.1 !important;
+}
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 20px;
+}
+.text h3 {
+  color: var(--color-oxblood);
+}
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.note {
+  font-size: var(--text-small);
+}
+
+@media (min-width: 64rem) {
+  .section {
+    padding-block: 120px 140px;
+  }
+  /* 7 columns, one empty, then 4. The heading sits over the narrow door, which starts lower. */
+  .rooms {
+    --give: 2.4vw;
+    grid-template-columns: 7fr 1fr 4fr;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+  }
+  .title {
+    grid-area: 1 / 3;
+    padding-bottom: 64px;
+  }
+  .wide {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .narrow {
+    grid-column: 3;
+    width: auto;
+    margin: 0;
+  }
+  .text {
+    max-width: 24em;
+  }
+  .wide .photo > div {
+    aspect-ratio: 0.86 !important;
+  }
+
+  /* Each picture is built a little wider than it shows. Hovering one opens its
+     clip and closes the other's, so one door widens as its neighbour narrows. */
+  .wide .photo {
+    width: calc(100% + var(--give));
+    clip-path: inset(0 var(--give) 0 0);
+  }
+  .narrow .photo {
+    width: calc(100% + var(--give));
+    margin-left: calc(var(--give) * -1);
+    clip-path: inset(0 0 0 var(--give));
+  }
+  .photo {
+    transition: clip-path 0.9s var(--ease-door);
+  }
+  .rooms:has(.wide:hover, .wide :focus-visible) .wide .photo,
+  .rooms:has(.narrow:hover, .narrow :focus-visible) .narrow .photo {
+    clip-path: inset(0);
+  }
+  .rooms:has(.wide:hover, .wide :focus-visible) .narrow .photo {
+    clip-path: inset(0 0 0 calc(var(--give) * 2));
+  }
+  .rooms:has(.narrow:hover, .narrow :focus-visible) .wide .photo {
+    clip-path: inset(0 calc(var(--give) * 2) 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}
