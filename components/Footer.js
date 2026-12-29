@@ -14,7 +14,7 @@ export default function Footer() {
       <div className={styles.main}>
         <div className={styles.brand}>
           <Link href="/" aria-label="Regal Interio, home">
-            <Image src="/brand/logo-on-oxblood.png" alt="" width={1520} height={308} sizes="(min-width: 64rem) 420px, 280px" />
+            <Image src="/brand/logo-on-cream.png" alt="" width={1520} height={308} sizes="(min-width: 64rem) 420px, 280px" />
           </Link>
           <p>Kitchens and wardrobes for homes in India, designed around the people who live there.</p>
         </div>

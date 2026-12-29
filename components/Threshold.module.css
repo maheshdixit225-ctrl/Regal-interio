@@ -7,12 +7,8 @@
   position: relative;
   height: var(--hero-h);
   overflow: hidden;
-  background: var(--color-oxblood-deep);
-  color: var(--color-cream);
-  --focus: var(--color-gold);
-}
-.hero h1 {
-  color: var(--color-gold);
+  /* A pale lime-plaster wall, so the door is the one deep colour */
+  background: color-mix(in srgb, var(--color-cream) 62%, var(--color-plaster));
 }
 
 .copy {
@@ -30,7 +26,7 @@
   position: absolute;
   inset: auto 0 0;
   height: var(--floor-h);
-  background: var(--color-oxblood);
+  background: var(--color-gold);
 }
 
 .doorway {
@@ -94,7 +90,7 @@
 .frame {
   position: absolute;
   inset: calc(var(--case) * -1) calc(var(--case) * -1) 0;
-  background: color-mix(in srgb, var(--color-oxblood) 55%, var(--color-oxblood-deep));
+  background: var(--color-cream);
   border: solid var(--color-gold);
   border-width: 1px 1px 0;
 }
@@ -215,7 +211,7 @@
   left: -260%;
   right: 0;
   height: var(--floor-h);
-  background: var(--color-plaster);
+  background: var(--color-cream);
   clip-path: polygon(72.2% 0, 100% 0, 74% 100%, 0 100%);
   animation: spread 1.9s 0.25s both;
 }
@@ -226,7 +222,7 @@
   height: 100%;
 }
 .light line {
-  stroke: var(--color-gold);
+  stroke: var(--color-gold-ink);
   stroke-width: 4px;
 }
 
@@ -234,6 +230,7 @@
   position: absolute;
   right: var(--margin);
   bottom: 6px;
+  color: var(--color-oxblood-deep);
   font-size: var(--text-small);
   line-height: 1.45;
 }

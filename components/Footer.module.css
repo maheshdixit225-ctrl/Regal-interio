@@ -1,8 +1,6 @@
 .footer {
   padding: 64px var(--margin) 20px;
-  background: var(--color-oxblood-deep);
-  color: var(--color-cream);
-  --focus: var(--color-gold);
+  background: var(--color-cream);
   border-top: 8px solid var(--color-gold);
 }
 .main {
@@ -31,7 +29,7 @@
 }
 .column h2 {
   margin-bottom: 6px;
-  color: var(--color-gold);
+  color: var(--color-gold-ink);
   font-weight: 700;
 }
 .footer a {
@@ -45,7 +43,7 @@
   text-underline-offset: 6px;
 }
 .footer a:active {
-  color: var(--color-plaster);
+  color: var(--color-oxblood);
 }
 .base {
   display: flex;

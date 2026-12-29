@@ -25,7 +25,7 @@ export default function MobileMenu({ links, consultation, contacts }) {
       <dialog ref={dialog} className={styles.panel} aria-label="Menu">
         <div className={styles.inner}>
           <div className={styles.top}>
-            <Image src="/brand/logo-on-oxblood.png" alt="Regal Interio" width={1520} height={308} sizes="196px" className={styles.logo} />
+            <Image src="/brand/logo-on-cream.png" alt="Regal Interio" width={1520} height={308} sizes="196px" className={styles.logo} />
             <button type="button" className={styles.toggle} onClick={close}>
               Close
             </button>
@@ -40,7 +40,7 @@ export default function MobileMenu({ links, consultation, contacts }) {
           </nav>
 
           <div className={styles.foot}>
-            <Link href={consultation.href} onClick={close} className="button button-gold">
+            <Link href={consultation.href} onClick={close} className="button">
               {consultation.label}
             </Link>
             {contacts.length > 0 && (

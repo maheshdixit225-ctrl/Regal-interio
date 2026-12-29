@@ -10,7 +10,7 @@ export default function Hero() {
         {hero.headline}
       </h1>
       <p className={`text-lead ${thresholdStyles.lead}`}>{hero.lead}</p>
-      <Link href={consultation.href} className="button button-gold">
+      <Link href={consultation.href} className="button">
         {consultation.label}
       </Link>
     </Threshold>

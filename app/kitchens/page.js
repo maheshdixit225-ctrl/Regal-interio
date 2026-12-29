@@ -66,10 +66,10 @@ export default function KitchensPage() {
         </div>
       </section>
 
-      <section className="wrap bg-oxblood pt-20 text-cream lg:pt-32" aria-labelledby="storage-title">
+      <section className="wrap pt-20 lg:pt-32" aria-labelledby="storage-title">
         <div className="grid-page gap-y-12">
           <div className="col-span-4 lg:col-span-4">
-            <h2 id="storage-title" className="display text-section text-gold">{kitchens.storageHeading}</h2>
+            <h2 id="storage-title" className="display text-section">{kitchens.storageHeading}</h2>
             <p className="text-lead mt-5">{kitchens.storageLead}</p>
           </div>
           <dl className="col-span-4 lg:col-span-7 lg:col-start-6">
@@ -81,7 +81,7 @@ export default function KitchensPage() {
             ))}
           </dl>
         </div>
-        <Photo image={kitchens.storageImage} ratio="21 / 9" sizes="(min-width: 64rem) 75vw, 100vw" className="mt-12 -mr-[var(--margin)] pb-10 lg:mt-20 lg:ml-[25%] lg:pb-16" />
+        <Photo image={kitchens.storageImage} ratio="21 / 9" sizes="(min-width: 64rem) 75vw, 100vw" className="mt-12 -mr-[var(--margin)] pb-10 lg:mt-20 lg:ml-[25%] lg:pb-0" />
       </section>
 
       <section className="wrap py-20 lg:py-36" aria-labelledby="finishes-title">

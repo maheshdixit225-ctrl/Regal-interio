@@ -8,7 +8,7 @@ export default function NotFound() {
     <Threshold labelledBy="lost-title">
       <h1 id="lost-title" className="display text-hero">This door stays shut.</h1>
       <p className={`text-lead ${thresholdStyles.lead}`}>There is no page at this address. It may have moved, or the link may be wrong.</p>
-      <Link href="/" className="button button-gold">Back to the entrance</Link>
+      <Link href="/" className="button">Back to the entrance</Link>
     </Threshold>
   );
 }
