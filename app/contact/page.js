@@ -16,9 +16,9 @@ export default function ContactPage() {
   const hours = known(site.hours);
   const mapUrl = known(site.mapUrl);
   return (
-    <div className="wrap grid-page gap-y-12 bg-plaster pt-10 pb-20 lg:min-h-[calc(100svh-var(--header-h)-var(--bar-h))] lg:pt-20 lg:pb-24">
+    <div className="wrap grid-page gap-y-12 bg-plaster pt-10 pb-20 lg:min-h-[calc(100svh-var(--header-h)-var(--bar-h))] lg:pt-14 lg:pb-18">
       <div className="col-span-4 lg:col-span-7">
-        <h1 className="display text-[clamp(2.75rem,6vw,6rem)] leading-none text-oxblood">Book a consultation</h1>
+        <h1 className="display text-[clamp(2.25rem,4.2vw,4.25rem)] leading-none text-oxblood">Book a consultation</h1>
         <p className="text-lead measure mt-5 mb-8 lg:mb-10">Three short steps. Then we call you to fix a time.</p>
         <div className="-mx-2 bg-cream px-5 py-8 lg:mx-0 lg:p-14"><EnquiryForm long /></div>
       </div>

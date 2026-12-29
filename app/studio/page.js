@@ -12,17 +12,17 @@ export default function StudioPage() {
   const mapUrl = known(site.mapUrl);
   return (
     <>
-      <section className="wrap pt-12 lg:pt-20" aria-labelledby="page-title">
+      <section className="wrap pt-12 lg:pt-14" aria-labelledby="page-title">
         <div className="grid-page gap-y-10">
           <h1 id="page-title" className="display text-hero col-span-4 text-oxblood lg:col-span-9">{studio.heading}</h1>
-          <div className="text-lead col-span-4 grid gap-5 lg:col-span-5 lg:self-end lg:pb-20">
+          <div className="text-lead col-span-4 grid gap-5 lg:col-span-5 lg:self-end lg:pb-14">
             {studio.intro.map((t) => <p key={t}>{t}</p>)}
           </div>
           <Photo image={studio.image} ratio="9 / 8" sizes="(min-width: 64rem) 50vw, 100vw" preload className="col-span-4 max-lg:-mr-[var(--margin)] lg:relative lg:z-1 lg:col-span-6 lg:col-start-7 lg:-mr-[var(--margin)]" />
         </div>
       </section>
 
-      <section className="wrap py-16 lg:py-24" aria-labelledby="making-title">
+      <section className="wrap py-12 lg:py-18" aria-labelledby="making-title">
         <div className="grid-page gap-y-12">
           <Photo image={studio.makingImage} ratio="4 / 5" sizes="(min-width: 64rem) 32vw, 75vw" className="col-span-3 max-lg:order-2 lg:col-span-4" />
           <div className="col-span-4 lg:col-span-6 lg:col-start-6 lg:self-end">
@@ -39,7 +39,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="wrap bg-plaster py-16 lg:py-24" aria-labelledby="meeting-title">
+      <section className="wrap bg-plaster py-12 lg:py-18" aria-labelledby="meeting-title">
         <div className="grid-page gap-y-4">
           <h2 id="meeting-title" className="display text-section col-span-4 lg:col-span-6">{studio.meetingHeading}</h2>
           <p className="text-lead col-span-4 lg:col-span-5 lg:col-start-8 lg:self-end">{studio.meetingLead}</p>
@@ -52,9 +52,9 @@ export default function StudioPage() {
         ))}
       </section>
 
-      <section className="wrap bg-gold py-16 text-oxblood-deep lg:py-24" aria-labelledby="visit-title">
+      <section className="wrap bg-gold py-12 text-oxblood-deep lg:py-18" aria-labelledby="visit-title">
         <div className="grid-page gap-y-8">
-          <h2 id="visit-title" className="display col-span-4 text-[clamp(2.75rem,6vw,6rem)] leading-none lg:col-span-6">{studio.visitHeading}</h2>
+          <h2 id="visit-title" className="display col-span-4 text-[clamp(2.25rem,4.2vw,4.25rem)] leading-none lg:col-span-6">{studio.visitHeading}</h2>
           <div className="col-span-4 lg:col-span-5 lg:col-start-8">
             <p className="text-lead">{studio.visit}</p>
             {(address || hours) && (

@@ -15,7 +15,7 @@ export default function HomeInteriorsPage() {
     <>
       <section className="wrap bg-plaster" aria-labelledby="page-title">
         <div className="grid-page gap-y-8 pt-10 lg:pt-16">
-          <h1 id="page-title" className="display col-span-4 text-[clamp(2.75rem,6vw,6rem)] leading-none text-oxblood lg:col-span-8">{page.heading}</h1>
+          <h1 id="page-title" className="display col-span-4 text-[clamp(2.25rem,4.2vw,4.25rem)] leading-none text-oxblood lg:col-span-8">{page.heading}</h1>
           <p className="text-lead col-span-4 lg:col-span-4 lg:self-end">{page.lead}</p>
           <Photo image={images.diningHall} ratio="2 / 1" sizes="100vw" preload className="col-span-4 max-lg:-mx-[var(--margin)] lg:col-span-9 lg:-mb-16 lg:-ml-[var(--margin)]" />
           <nav aria-label="Rooms on this page" className="col-span-4 max-lg:pb-10 lg:col-span-3 lg:pl-4">
@@ -28,7 +28,7 @@ export default function HomeInteriorsPage() {
         </div>
       </section>
 
-      <section className="wrap pt-16 lg:pt-36" aria-labelledby="handle-title">
+      <section className="wrap pt-12 lg:pt-36" aria-labelledby="handle-title">
         <div className="grid-page gap-y-8">
           <h2 id="handle-title" className="display text-section col-span-4 lg:col-span-4">{page.handleHeading}</h2>
           <dl className="col-span-4 grid gap-x-10 md:grid-cols-2 lg:col-span-8">
@@ -37,7 +37,7 @@ export default function HomeInteriorsPage() {
         </div>
       </section>
 
-      <div className="py-16 lg:py-24">
+      <div className="py-12 lg:py-18">
         {rooms.map((room, i) => {
           const flip = i % 2;
           const tall = room.image.height > room.image.width;
@@ -61,7 +61,7 @@ export default function HomeInteriorsPage() {
         })}
       </div>
 
-      <section className="wrap pb-16 lg:pb-24" aria-labelledby="connect-title">
+      <section className="wrap pb-12 lg:pb-18" aria-labelledby="connect-title">
         <div className="grid-page gap-y-8 border-t-2 border-gold pt-12 lg:pt-16">
           <div className="col-span-4 lg:col-span-7">
             <h2 id="connect-title" className="display text-section">{page.connectHeading}</h2>

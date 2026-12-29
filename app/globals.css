@@ -14,17 +14,17 @@
   --font-display: var(--font-bellefair), Georgia, serif;
   --font-text: var(--font-alegreya-sans), Verdana, sans-serif;
 
-  --text-hero: clamp(3rem, 7.5vw, 7.5rem);
+  --text-hero: clamp(2.625rem, 5.6vw, 5.75rem);
   --text-hero--line-height: 0.98;
-  --text-section: clamp(2.25rem, 4.6vw, 4.5rem);
+  --text-section: clamp(1.875rem, 3.2vw, 3.25rem);
   --text-section--line-height: 1.05;
-  --text-sub: clamp(1.75rem, 2.4vw, 2.25rem);
+  --text-sub: clamp(1.75rem, 1.9vw, 1.875rem);
   --text-sub--line-height: 1.15;
-  --text-lead: clamp(1.25rem, 1.5vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.3vw, 1.25rem);
   --text-lead--line-height: 1.45;
-  --text-body: 1.125rem;
-  --text-body--line-height: 1.6;
-  --text-small: 1rem;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.9375rem;
   --text-small--line-height: 1.45;
 
   --font-weight-normal: 400;
@@ -39,14 +39,15 @@
 }
 
 :root {
-  --margin: clamp(20px, 5vw, 96px);
-  --header-h: 72px;
-  --bar-h: 44px; /* phone and email strip above the header */
+  /* Wide screens get wider margins, so the content never grows past about 1280px */
+  --margin: max(clamp(20px, 6vw, 88px), (100vw - 1280px) / 2);
+  --header-h: 64px;
+  --bar-h: 40px; /* phone and email strip above the header */
 }
 
 @media (min-width: 64rem) {
   :root {
-    --header-h: 88px;
+    --header-h: 76px;
   }
 }
 
@@ -57,7 +58,7 @@
     --focus: var(--color-gold-ink);
     --line: var(--color-gold);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-block: 88px 24px; /* keep focused controls clear of the sticky header */
+    scroll-padding-block: 80px 24px; /* keep focused controls clear of the sticky header */
   }
 
   body {
@@ -95,8 +96,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 52px;
-    padding-inline: 28px;
+    height: 46px;
+    padding-inline: 24px;
     border-radius: var(--radius-control);
     background: var(--color-oxblood);
     color: var(--color-cream);

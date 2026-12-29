@@ -16,7 +16,7 @@
   margin-left: auto;
 }
 .narrow .photo > div {
-  aspect-ratio: 1 / 2.1 !important;
+  aspect-ratio: 1 / 1.6 !important;
 }
 .text {
   display: grid;
@@ -49,7 +49,7 @@
 
 @media (min-width: 64rem) {
   .section {
-    padding-block: 96px;
+    padding-block: 72px;
   }
   /* 7 columns, one empty, then 4. The heading sits over the narrow door, which starts lower. */
   .rooms {
@@ -75,7 +75,7 @@
     max-width: 40em;
   }
   .wide .photo > div {
-    aspect-ratio: 0.86 !important;
+    aspect-ratio: 1.15 !important;
   }
 
   /* Each picture is built a little wider than it shows. Hovering one opens its

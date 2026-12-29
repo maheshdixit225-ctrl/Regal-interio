@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ title: "Privacy", description: "What Rega
 export default function PrivacyPage() {
   const email = known(site.email);
   return (
-    <article className="wrap py-16 lg:py-24 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-oxblood [&_p]:mb-4">
+    <article className="wrap py-12 lg:py-18 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-oxblood [&_p]:mb-4">
       <h1 className="display text-hero mb-10 text-oxblood">Privacy</h1>
       <div className="measure">
         <p className="text-lead">This page says what happens to the details you send us through this website.</p>

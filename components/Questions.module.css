@@ -12,7 +12,7 @@
 .list summary {
   position: relative;
   padding: 18px 48px 18px 0;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   line-height: 1.35;
   cursor: pointer;
   list-style: none;
@@ -48,7 +48,7 @@
   .section {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 24px;
-    padding-block: 96px;
+    padding-block: 72px;
   }
   .title {
     grid-column: 1 / span 4;

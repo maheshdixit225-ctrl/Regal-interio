@@ -12,7 +12,7 @@ export const metadata = pageMetadata({ title: wardrobes.title, description: ward
 
 const places = [
   { cell: "col-span-4 lg:col-span-6 lg:col-start-7", ratio: "4 / 3", sizes: "(min-width: 64rem) 50vw, 100vw" },
-  { cell: "col-span-3 lg:col-span-4 lg:-mt-[26rem]", ratio: "3 / 4", sizes: "(min-width: 64rem) 41vw, 75vw" },
+  { cell: "col-span-3 lg:col-span-4 lg:-mt-80", ratio: "3 / 4", sizes: "(min-width: 64rem) 41vw, 75vw" },
   { cell: "col-span-4 lg:col-span-8 lg:col-start-5", ratio: "16 / 9", sizes: "(min-width: 64rem) 66vw, 100vw" },
 ];
 
@@ -21,8 +21,8 @@ export default function WardrobesPage() {
     <>
       <OpenWardrobe />
 
-      <section className="wrap py-16 lg:py-24" aria-labelledby="types-title">
-        <div className="grid-page gap-y-16 lg:gap-y-24">
+      <section className="wrap py-12 lg:py-18" aria-labelledby="types-title">
+        <div className="grid-page gap-y-16 lg:gap-y-16">
           <div className="col-span-4 lg:col-span-5 lg:row-start-1">
             <h2 id="types-title" className="display text-section">{wardrobes.typesHeading}</h2>
             <p className="text-lead mt-4">{wardrobes.typesLead}</p>
@@ -38,7 +38,7 @@ export default function WardrobesPage() {
         </div>
       </section>
 
-      <section className="wrap bg-plaster py-16 lg:py-24" aria-labelledby="reach-title">
+      <section className="wrap bg-plaster py-12 lg:py-18" aria-labelledby="reach-title">
         <div className="grid-page gap-y-10">
           <div className="col-span-4 lg:col-span-4">
             <h2 id="reach-title" className="display text-section">{wardrobes.reachHeading}</h2>
@@ -60,7 +60,7 @@ export default function WardrobesPage() {
         </div>
       </section>
 
-      <section className="wrap py-16 lg:py-24" aria-labelledby="fronts-title">
+      <section className="wrap py-12 lg:py-18" aria-labelledby="fronts-title">
         <div className="grid-page gap-y-10">
           <Photo image={wardrobes.frontsImage} ratio="16 / 10" sizes="(min-width: 64rem) 66vw, 100vw" className="col-span-4 max-lg:-mx-[var(--margin)] [&>figcaption]:px-[var(--margin)] lg:col-span-8 lg:-ml-[var(--margin)]" />
           <Photo image={wardrobes.frontsDetail} ratio="door" sizes="24vw" className="max-lg:hidden lg:col-span-3 lg:col-start-10 lg:self-end" />
@@ -73,11 +73,11 @@ export default function WardrobesPage() {
         </div>
       </section>
 
-      <section className="wrap bg-gold py-16 text-oxblood-deep lg:py-24" aria-labelledby="count-title">
+      <section className="wrap bg-gold py-12 text-oxblood-deep lg:py-18" aria-labelledby="count-title">
         <div className="lg:ml-[25%]">
           <h2 id="count-title" className="display text-section">{wardrobes.countHeading}</h2>
           <p className="text-lead measure mt-5">{wardrobes.countLead}</p>
-          <dl className="mt-10 lg:mt-14">
+          <dl className="mt-8 lg:mt-10">
             {wardrobes.count.map(([name, text]) => (
               <div key={name} className="border-t border-oxblood-deep py-5 lg:grid lg:grid-cols-2 lg:items-baseline lg:gap-6"><dt className="display text-sub">{name}</dt><dd className="max-lg:mt-1">{text}</dd></div>
             ))}

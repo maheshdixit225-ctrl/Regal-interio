@@ -44,8 +44,8 @@
   z-index: 15;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #0f7a5f;
   --focus: var(--color-oxblood);
@@ -60,7 +60,7 @@
 }
 
 .dialog {
-  width: min(920px, calc(100vw - 32px));
+  width: min(780px, calc(100vw - 32px));
   max-width: none;
   max-height: min(92dvh, 860px);
   margin: auto;
@@ -93,7 +93,7 @@
   padding-right: 48px;
 }
 .lead {
-  margin: 6px 0 22px;
+  margin: 4px 0 16px;
 }
 .close {
   position: absolute;
@@ -112,18 +112,18 @@
   color: var(--color-oxblood);
 }
 .body form {
-  gap: 20px;
+  gap: 16px;
 }
 @media (min-width: 48rem) {
   .inner {
     display: grid;
-    grid-template-columns: 290px 1fr;
+    grid-template-columns: 230px 1fr;
   }
   .picture {
     display: block;
   }
   .body {
-    padding: 36px 40px 40px;
+    padding: 28px 32px 30px;
   }
   .tab {
     padding: 18px 13px;

@@ -52,7 +52,7 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 24px;
-    padding-block: 72px 0;
+    padding-block: 56px 0;
   }
   .title {
     grid-column: 7 / span 6;
@@ -77,13 +77,13 @@
     margin-top: 0;
   }
   .steps li {
-    min-height: 44svh;
+    min-height: 38svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
   /* Room for the finished photograph to rest before the section ends */
   .steps li:last-child {
-    margin-bottom: 16svh;
+    margin-bottom: 12svh;
   }
 }

@@ -18,7 +18,7 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="wrap py-16 lg:py-24" aria-labelledby="intro-title">
+      <section className="wrap py-12 lg:py-18" aria-labelledby="intro-title">
         <div className="grid-page gap-y-8">
           <Photo image={intro.image} ratio="4 / 3" sizes="(min-width: 64rem) 52vw, 100vw" className="col-span-4 max-lg:order-2 lg:col-span-6 lg:-ml-[var(--margin)] lg:self-center" />
           <div className="col-span-4 lg:col-span-6 lg:col-start-7 lg:self-center">
@@ -39,12 +39,12 @@ export default function HomePage() {
       <FloorLine from={projects.length ? "bg-cream" : "bg-plaster"} />
       <Process />
 
-      <section className="wrap bg-plaster py-16 lg:py-24" aria-labelledby="homes-title">
+      <section className="wrap bg-plaster py-12 lg:py-18" aria-labelledby="homes-title">
         <div className="grid-page gap-y-4">
           <h2 id="homes-title" className="display text-section col-span-4 lg:col-span-6">{homes.heading}</h2>
           <p className="text-lead col-span-4 lg:col-span-5 lg:col-start-8 lg:self-end">{homes.lead}</p>
         </div>
-        <ul className="mt-10 lg:mt-14">
+        <ul className="mt-8 lg:mt-10">
           {homes.types.map(([name, word, text, first]) => (
             <li key={name} className="grid gap-x-8 gap-y-2 border-t border-gold-ink py-6 lg:grid-cols-[3fr_5fr_4fr] lg:py-7">
               <h3 className="display text-sub">{name}</h3>
@@ -55,7 +55,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="wrap py-16 lg:py-24" aria-labelledby="cost-title">
+      <section className="wrap py-12 lg:py-18" aria-labelledby="cost-title">
         <div className="grid-page gap-y-8">
           <div className="col-span-4 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             <h2 id="cost-title" className="display text-section">{cost.heading}</h2>

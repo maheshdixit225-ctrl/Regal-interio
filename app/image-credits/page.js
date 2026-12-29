@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ title: "Image credits", description: "Pho
 
 export default function ImageCreditsPage() {
   return (
-    <div className="wrap py-16 lg:py-24">
+    <div className="wrap py-12 lg:py-18">
       <h1 className="display text-hero text-oxblood">Image credits</h1>
       <p className="text-lead measure mt-6 mb-12">
         The photographs on this website show design ideas. They are not finished Regal Interio work. We thank the photographers who share them. Adapted versions of CC BY-SA pictures are offered under the same licence.
