@@ -1,7 +1,6 @@
-// Behaviour checks. URL = the site; MAIL_URL (optional) = an instance with working mail settings.
+// Behaviour checks. URL = the site.
 import { chromium } from "playwright-core";
 const url = process.env.URL ?? "http://localhost:3000";
-const mail = process.env.MAIL_URL;
 const b = await chromium.launch({ channel: "chrome" });
 let failed = 0;
 const ok = (name, pass, extra = "") => { if (!pass) failed++; console.log(pass ? "pass" : "FAIL", name, extra); };
@@ -47,9 +46,18 @@ const fillShort = async (page) => {
   await page.getByLabel("Name").fill("Test Person"); await page.getByLabel("Phone").fill("98765 43210"); await page.getByLabel("City").fill("Pune");
   await page.getByRole("button", { name: "Book a consultation" }).click();
 };
-await fillShort(p);
-await p.getByText("it has not reached us").waitFor({ timeout: 15000 });
-ok("no mail settings: honest failure, answers kept", (await p.getByLabel("Name").inputValue()) === "Test Person" && await p.getByLabel("Both").isChecked());
+// The form service is always imitated here, so running the checks never sends a real enquiry
+const sent = [];
+const answer = (page, status, body) => page.route("https://api.web3forms.com/**", (r) => {
+  sent.push(r.request().postDataJSON());
+  return status ? r.fulfill({ status, json: body }) : r.abort();
+});
+for (const [status, words] of [[400, "it has not reached us"], [429, "Too many requests"], [0, "could not confirm"]]) {
+  const f = await fresh(); await answer(f, status, { success: false }); await f.goto(url); await fillShort(f);
+  await f.getByText(words).waitFor({ timeout: 15000 });
+  ok(`form answer ${status || "none"}: honest message, answers kept`, (await f.getByLabel("Name").inputValue()) === "Test Person" && await f.getByLabel("Both").isChecked());
+  await f.context().close();
+}
 
 // Long form
 const fillLong = async (page) => {
@@ -68,21 +76,15 @@ const fillLong = async (page) => {
   await page.getByLabel("Phone").fill("+91 98765 43210");
   await page.getByRole("button", { name: "Book a consultation" }).click();
 };
-if (mail) {
-  const m = await fresh(); await m.goto(`${mail}/contact`); await fillLong(m);
-  await m.getByText("Your request has reached us").waitFor({ timeout: 15000 });
-  ok("mail settings present: success shown", true);
-  const trap = await fresh(); await trap.goto(mail); await trap.locator("#website").evaluate((e) => (e.value = "spam")); await fillShort(trap);
-  await trap.getByText("it has not reached us").waitFor({ timeout: 15000 });
-  ok("honeypot stops the request", true);
-  let limited = false;
-  for (let i = 0; i < 6 && !limited; i++) {
-    const r = await fresh(); await r.goto(mail); await fillShort(r);
-    await r.getByText(/has reached us|wait ten minutes/).waitFor({ timeout: 15000 });
-    limited = await r.getByText("wait ten minutes").isVisible(); await r.context().close();
-  }
-  ok("rate limit applies", limited);
-}
+const m1 = await fresh(); await answer(m1, 200, { success: true }); await m1.goto(`${url}/contact`); await fillLong(m1);
+await m1.getByText("Your request has reached us").waitFor({ timeout: 15000 });
+const last = sent.at(-1);
+ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last.Room === "Wardrobe" && last.Notes === "Loft over the door" && !!last.access_key);
+const before = sent.length;
+const trap = await fresh(); await answer(trap, 200, { success: true }); await trap.goto(url);
+await trap.locator("#botcheck").evaluate((e) => (e.checked = true)); await fillShort(trap);
+await trap.getByText("it has not reached us").waitFor({ timeout: 15000 });
+ok("honeypot stops the request", sent.length === before);
 
 // Wardrobe
 const w = await fresh(); await w.goto(`${url}/wardrobes`); await w.waitForTimeout(2300);

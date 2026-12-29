@@ -13,8 +13,7 @@ export default function PrivacyPage() {
         <h2 className="display text-sub">What the form collects</h2>
         <p>The consultation form asks for your name, phone number, city and the room you have in mind. You may add your email address, the kind of home, its stage and any notes.</p>
         <h2 className="display text-sub">How we use it</h2>
-        <p>The form sends your details to us by email. We use them to call you and arrange a consultation. This website does not keep a copy in a database.</p>
-        <p>To stop misuse, the server holds your internet address in memory for a short time and counts how many requests it sends.</p>
+        <p>The form is delivered to our email by a service called Web3Forms, so your details pass through its servers. We use them to call you and arrange a consultation. This website does not keep a copy of its own.</p>
         <h2 className="display text-sub">Cookies and tracking</h2>
         <p>This website sets no advertising or analytics cookies.</p>
         {email && (

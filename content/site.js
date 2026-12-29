@@ -27,4 +27,8 @@ export const contactLinks = [
   email && { kind: "email", label: email, short: email, href: `mailto:${email}` },
 ].filter(Boolean);
 
+// The consultation form is delivered by Web3Forms to the inbox this key was made for.
+// The key is meant to be public: it can only send to that inbox.
+export const formKey = "8eb781e6-0217-42e0-8d90-0f6c83ff3e15";
+
 export const consultation = { label: "Book a consultation", href: "/contact" };

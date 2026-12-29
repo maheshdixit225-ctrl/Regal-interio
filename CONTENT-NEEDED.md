@@ -11,7 +11,6 @@ Each is `TODO(client)` now and stays off the page until filled in.
 
 ## Settings: see `.env.example`
 - Public web address (`NEXT_PUBLIC_SITE_URL`)
-- Outgoing mail details for the consultation form. **Until these are set, the form tells visitors it could not send.**
 
 ## Answers
 - Warranty terms (`content/faqs.js`). The question is hidden until answered.
