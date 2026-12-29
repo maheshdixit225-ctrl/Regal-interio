@@ -49,8 +49,6 @@ export default function Threshold({ image, labelledBy, children }) {
           </div>
         </div>
       </div>
-
-      {image?.concept && <p className={styles.note}>Design concept</p>}
     </section>
   );
 }

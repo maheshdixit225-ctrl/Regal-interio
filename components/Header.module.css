@@ -167,7 +167,7 @@
 }
 
 /* The full row of links needs this much room; narrower screens use the menu */
-@media (min-width: 75rem) {
+@media (min-width: 78rem) {
   .row {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     column-gap: 24px;

@@ -1,0 +1,142 @@
+.tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 7px;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+  background: var(--color-gold);
+  color: var(--color-oxblood-deep);
+  font-weight: 700;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  /* Turned half round, so the rounded corners and the page edge swap sides */
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  --focus: var(--color-oxblood);
+}
+.tab svg {
+  width: 17px;
+  height: 17px;
+  transform: rotate(180deg);
+}
+.tab svg path,
+.close svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+.tab:hover,
+.tab:active {
+  background: var(--color-oxblood);
+  color: var(--color-cream);
+}
+
+/* WhatsApp's own green, darkened until cream reads clearly on it. The one colour from outside the palette. */
+.whatsapp {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #0f7a5f;
+  --focus: var(--color-oxblood);
+}
+.whatsapp svg {
+  width: 30px;
+  fill: var(--color-cream);
+}
+.whatsapp:hover,
+.whatsapp:active {
+  background: #0a5e49;
+}
+
+.dialog {
+  width: min(920px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(92dvh, 860px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-cream);
+  color: var(--color-walnut);
+  border-top: 8px solid var(--color-gold);
+}
+/* Focus starts on the box itself; its first control then shows the ring */
+.dialog:focus-visible {
+  outline: none;
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--color-walnut) 62%, transparent);
+}
+.picture {
+  display: none;
+  position: relative;
+}
+.picture img {
+  object-fit: cover;
+}
+.body {
+  position: relative;
+  padding: 24px 20px 28px;
+}
+.body h2 {
+  padding-right: 48px;
+}
+.lead {
+  margin: 6px 0 22px;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.close svg {
+  width: 24px;
+}
+.close:hover {
+  color: var(--color-oxblood);
+}
+.body form {
+  gap: 20px;
+}
+@media (min-width: 48rem) {
+  .inner {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+  }
+  .picture {
+    display: block;
+  }
+  .body {
+    padding: 36px 40px 40px;
+  }
+  .tab {
+    padding: 18px 13px;
+    font-size: 1rem;
+  }
+  .whatsapp {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+@media print {
+  .tab,
+  .whatsapp {
+    display: none;
+  }
+}

@@ -2,7 +2,7 @@ import { images } from "./images";
 
 export const materialsIntro = {
   heading: "Lay the samples on the table",
-  lead: "Choose one to see it in a room.",
+  lead: "Six materials that turn up again and again, from the kitchen to the living room. Choose one to see it in use.",
 };
 
 export const materials = [
@@ -15,8 +15,8 @@ export const materials = [
   { id: "glass", name: "Fluted glass", swatch: images.swatchGlass, photo: images.flutedGlass,
     best: "Crockery cabinets and wardrobe doors, where you want light to pass but not a clear view.",
     care: "Wipe down the flutes, not across them. Spray the cloth and not the glass, so the frame stays dry." },
-  { id: "brass", name: "Brass", swatch: images.swatchBrass, photo: images.brassPanel,
-    best: "Handles, edge strips and fine inlay. A little is enough.",
+  { id: "brass", name: "Brass", swatch: images.swatchBrass, photo: images.livingRoom,
+    best: "Lamps, handles, edge strips and fine inlay, in any room. A little is enough.",
     care: "Unlacquered brass darkens with touch. Polish it now and then, or leave it to age." },
   { id: "marble", name: "Marble", swatch: images.swatchMarble, photo: images.kitchenMarble,
     best: "Splashbacks, islands and baking counters, away from the heaviest daily cooking.",

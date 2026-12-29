@@ -48,7 +48,7 @@
   .section {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 24px;
-    padding-block: 104px;
+    padding-block: 96px;
   }
   .title {
     grid-column: 1 / span 4;

@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const url = process.env.URL ?? "http://localhost:3000";
-const pages = (process.env.PAGES ?? "/,/kitchens,/wardrobes,/studio,/contact,/privacy,/image-credits,/missing").split(",");
+const pages = (process.env.PAGES ?? "/,/home-interiors,/kitchens,/wardrobes,/studio,/contact,/privacy,/image-credits,/missing").split(",");
 const sizes = (process.env.SIZES ?? "390,1440").split(",").map(Number);
 const heights = { 390: 844, 768: 1024, 1440: 900, 1920: 1080 };
 mkdirSync("screenshots", { recursive: true });
@@ -12,6 +12,7 @@ mkdirSync("screenshots", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 for (const width of sizes) {
   const page = await browser.newPage({ viewport: { width, height: heights[width] ?? 900 } });
+  await page.addInitScript(() => sessionStorage.setItem("enquired", "1")); // keeps the pop-up out of the pictures
   for (const path of pages) {
     const errors = [];
     const log = (m) => m.type() === "error" && errors.push(m.text());

@@ -4,7 +4,12 @@ const url = process.env.URL ?? "http://localhost:3000";
 const b = await chromium.launch({ channel: "chrome" });
 let failed = 0;
 const ok = (name, pass, extra = "") => { if (!pass) failed++; console.log(pass ? "pass" : "FAIL", name, extra); };
-const fresh = async (o = {}) => (await b.newContext({ viewport: { width: 1440, height: 900 }, ...o })).newPage();
+// Most checks begin as someone who has already enquired, so the pop-up stays away; it has its own check below
+const fresh = async ({ popup, ...o } = {}) => {
+  const context = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o });
+  if (!popup) await context.addInitScript(() => { try { sessionStorage.setItem("enquired", "1"); } catch {} });
+  return context.newPage();
+};
 
 // Door
 let p = await fresh();
@@ -27,7 +32,7 @@ ok("material changes by keyboard", (await marble.getAttribute("aria-pressed")) =
 // Process drawing follows the scroll
 const seen = [];
 for (let i = 0; i < 5; i++) {
-  await p.locator("ol > li").nth(i).evaluate((e) => { const r = e.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight / 2); });
+  await p.locator("#how-it-works ol > li").nth(i).evaluate((e) => { const r = e.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight / 2); });
   await p.waitForTimeout(1500);
   seen.push(await p.locator("[data-step]").first().getAttribute("data-step"));
   await p.screenshot({ path: `screenshots/process-${i + 1}.png` });
@@ -86,9 +91,35 @@ const last = sent.at(-1);
 ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last.Needs === "Full home, Other rooms" && last.Phone === "+91 98765 43210" && last.Home === "Villa" && last.Notes === "Loft over the door" && !!last.access_key);
 const before = sent.length;
 const trap = await fresh(); await answer(trap, 200, { success: true }); await trap.goto(url);
-await trap.locator("#botcheck").evaluate((e) => (e.checked = true)); await fillShort(trap);
+await trap.locator("[name=botcheck]").evaluate((e) => (e.checked = true)); await fillShort(trap);
 await trap.getByText("it has not reached us").waitFor({ timeout: 15000 });
 ok("honeypot stops the request", sent.length === before);
+
+// Pop-up: opens on load and on reload, not when moving between pages; closes by keyboard; the tab reopens it
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  const q = await fresh({ popup: true, viewport: { width, height } }); await answer(q, 200, { success: true }); await q.goto(url);
+  const box = q.getByRole("dialog", { name: "Tell us about your home" });
+  await box.waitFor({ timeout: 6000 }); await q.waitForTimeout(400); await q.screenshot({ path: `screenshots/popup-${width}.png` });
+  await q.keyboard.press("Escape"); const closed = !(await box.isVisible());
+  await q.locator("footer").getByRole("link", { name: "The studio" }).click(); await q.waitForURL("**/studio"); await q.waitForTimeout(3300);
+  const quiet = !(await box.isVisible());
+  await q.reload(); await box.waitFor({ timeout: 6000 }); await box.getByRole("button", { name: "Close the form" }).click();
+  await q.getByRole("link", { name: "Enquire now" }).click(); await box.waitFor();
+  await box.getByRole("checkbox", { name: "Full home" }).check(); await box.getByLabel("Name").fill("Asha"); await box.getByLabel("Phone").fill("9876543210"); await box.getByLabel("City").fill("Pune");
+  await box.getByRole("button", { name: "Book a consultation" }).click(); await box.getByText("Your request has reached us").waitFor();
+  await q.reload(); await q.waitForTimeout(3500);
+  ok(`pop-up at ${width}: load, Escape, page change, reload, tab, send, then stays away`, closed && quiet && !(await box.isVisible()), JSON.stringify({ closed, quiet }));
+  await q.context().close();
+}
+const wa = await p.getByRole("link", { name: /WhatsApp \(opens/ }).getAttribute("href");
+ok("WhatsApp button", wa.startsWith("https://wa.me/918307112868"));
+
+// Floor plan by keyboard and by touch
+await p.goto(url); await p.locator("[data-plan]").getByRole("button", { name: "Pooja" }).focus(); await p.keyboard.press("Enter");
+ok("floor plan by keyboard", await p.getByRole("heading", { name: "Pooja room" }).isVisible());
+const touch = await fresh({ viewport: { width: 390, height: 844 }, hasTouch: true }); await touch.goto(url);
+await touch.getByRole("group", { name: "Rooms", exact: true }).getByRole("button", { name: "Study" }).tap();
+ok("floor plan by touch", await touch.getByRole("heading", { name: "Study", exact: true }).isVisible());
 
 // Wardrobe
 const w = await fresh(); await w.goto(`${url}/wardrobes`); await w.waitForTimeout(2300);
@@ -105,7 +136,7 @@ await p.screenshot({ path: "screenshots/rooms-hover.png" });
 // Phone menu
 const m = await fresh({ viewport: { width: 390, height: 844 } }); await m.goto(url);
 await m.getByRole("button", { name: "Menu" }).click(); await m.getByRole("dialog").getByRole("link", { name: "Wardrobes" }).click();
-await m.waitForURL("**/wardrobes"); ok("phone menu navigates and closes", !(await m.locator("dialog").evaluate((d) => d.open)));
+await m.waitForURL("**/wardrobes"); ok("phone menu navigates and closes", !(await m.locator("dialog").first().evaluate((d) => d.open)));
 
 // Without JavaScript
 const n = await fresh({ javaScriptEnabled: false }); await n.goto(`${url}/contact`);
@@ -131,7 +162,7 @@ for (const width of [320, 390, 768, 1024, 1199, 1200, 1280, 1440, 1920]) {
 
 // Every page: headings, links, sideways scroll, touch targets
 const links = new Set();
-for (const path of ["/", "/kitchens", "/wardrobes", "/studio", "/contact", "/privacy", "/image-credits"]) {
+for (const path of ["/", "/home-interiors", "/kitchens", "/wardrobes", "/studio", "/contact", "/privacy", "/image-credits"]) {
   for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1920, 1080]]) {
     await m.setViewportSize({ width, height }); await m.goto(url + path);
     const r = await m.evaluate(() => ({

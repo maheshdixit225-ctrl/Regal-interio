@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({ title: "Projects", description: "Kitchens and wardrobes completed by Regal Interio.", path: "/projects" });
+export const metadata = pageMetadata({ title: "Projects", description: "Home interiors, kitchens and wardrobes completed by Regal Interio.", path: "/projects" });
 
 export default async function ProjectsPage({ searchParams }) {
   if (!projects.length) notFound();
@@ -15,7 +15,7 @@ export default async function ProjectsPage({ searchParams }) {
   const filters = [{ href: "/projects", label: "All", slug: null }, ...services.map((s) => ({ href: `/projects?room=${s.slug}`, label: s.name, slug: s.slug }))];
 
   return (
-    <div className="wrap pt-14 pb-24 lg:pt-24 lg:pb-36">
+    <div className="wrap pt-14 pb-24 lg:pt-24 lg:pb-24">
       <h1 className="display text-hero text-oxblood">Projects</h1>
       <nav aria-label="Filter by room" className="mt-8 mb-12 flex flex-wrap gap-x-8 lg:mb-20">
         {filters.map(({ href, label, slug }) => (

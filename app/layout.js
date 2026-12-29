@@ -1,4 +1,5 @@
 import { Alegreya_Sans, Bellefair } from "next/font/google";
+import Enquire from "@/components/Enquire";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -23,7 +24,7 @@ const shared = pageMetadata({ description: site.description, path: "/" });
 export const metadata = {
   ...shared,
   metadataBase: new URL(site.url),
-  title: { default: "Regal Interio: kitchens and wardrobes", template: "%s | Regal Interio" },
+  title: { default: "Home interiors, kitchens and wardrobes | Regal Interio", template: "%s | Regal Interio" },
 };
 
 const business = {
@@ -60,6 +61,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <Enquire />
         <JsonLd data={business} />
       </body>
     </html>

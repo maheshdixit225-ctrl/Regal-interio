@@ -25,4 +25,12 @@ export const imageCredits = [
   { files: ["panel-brass"], title: "Dark wood panelling and lamp", creator: "aniruddhakashid", source: "https://wordpress.org/photos/photo/1496ac0a66/", ...CC0, changes: graded },
   { files: ["swatch-walnut"], title: "Smoked Walnut Veneer", creator: "Poly Haven", source: "https://polyhaven.com/a/smoked_walnut_veneer", ...CC0, changes: "Turned, cropped and darkened" },
   { files: ["swatch-lacquer"], title: "Free kitchen interior design image", creator: "rawpixel", source: "https://www.rawpixel.com/image/5913547/image-public-domain-kitchen-red", ...CC0, changes: "Cropped to one drawer front, enlarged and darkened" },
+  { files: ["home-hall-doorway", "dining-hall", "entrance-screen"], title: "Modern home dining room", creator: "jubybivin", source: "https://wordpress.org/photos/photo/3646b01489/", ...CC0, changes: graded },
+  { files: ["living-room-lamps"], title: "Four glowing brass table lamps", creator: "Mohammed Kateregga", source: "https://wordpress.org/photos/photo/9566aceb87/", ...CC0, changes: graded },
+  { files: ["bedroom-headboard"], title: "Bedroom with a textured headboard", creator: "Pritam Sonone", source: "https://wordpress.org/photos/photo/1276a00258/", ...CC0, changes: graded },
+  { files: ["bathroom-mirror"], title: "Illuminated bathroom mirror", creator: "Michael Burridge", source: "https://wordpress.org/photos/photo/27661f80f3/", ...CC0, changes: graded },
+  { files: ["carved-teak-door"], title: "Carved teak wooden panel", creator: "Bigul Malayi", source: "https://wordpress.org/photos/photo/7996992179/", ...CC0, changes: graded },
+  { files: ["study-shelves"], title: "Bookshelf with books organised by colour", creator: "ChrisEdwardsCE", source: "https://wordpress.org/photos/photo/1906322013/", ...CC0, changes: graded },
+  { files: ["children-bunk"], title: "Modern bedroom with bunked bed and small table with chairs next to a tv on the wall", creator: "Shixart1985", source: commons("Modern bedroom with bunked bed and small table with chairs next to a tv on the wall.jpg"), ...BY2, changes: graded },
+  { files: ["headboard-timber"], title: "Modern bedroom design with wooden mountain headboard in cozy space", creator: "Shixart1985", source: commons("Modern bedroom design with wooden mountain headboard in cozy space.jpg"), ...BY2, changes: graded },
 ];

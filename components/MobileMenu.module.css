@@ -71,7 +71,7 @@
   min-height: 44px;
 }
 
-@media (min-width: 75rem) {
+@media (min-width: 78rem) {
   .wrap {
     display: none;
   }

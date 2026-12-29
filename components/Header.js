@@ -12,7 +12,7 @@ export default function Header() {
       <HeaderState />
       {contactLinks.length > 0 && (
         <address className={styles.bar} data-contact-bar>
-          {contactLinks.map(({ kind, short, href }) => <a key={kind} href={href}>{short}</a>)}
+          {contactLinks.filter(({ kind }) => kind !== "whatsapp").map(({ kind, short, href }) => <a key={kind} href={href}>{short}</a>)}
         </address>
       )}
       <header className={styles.header}>
@@ -33,7 +33,7 @@ export default function Header() {
             <Link href={consultation.href} className={styles.consult} aria-label={consultation.label}>
               Book<span className={styles.rest}>&nbsp;a consultation</span>
             </Link>
-            <MobileMenu links={navigation} consultation={consultation} contacts={contactLinks} />
+            <MobileMenu links={navigation} consultation={consultation} contacts={contactLinks.filter(({ kind }) => kind !== "whatsapp")} />
           </div>
         </div>
       </header>

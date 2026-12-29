@@ -7,7 +7,7 @@ export default function SelectedProjects({ room, heading = "Homes we have finish
   const chosen = projects.filter((p) => !room || p.room === room).slice(0, 3);
   if (!chosen.length) return null;
   return (
-    <section className="wrap py-20 lg:py-32" aria-labelledby="projects-title">
+    <section className="wrap py-16 lg:py-24" aria-labelledby="projects-title">
       <h2 id="projects-title" className="display text-section mb-12">{heading}</h2>
       <ProjectList projects={chosen} />
       <Link href={room ? `/projects?room=${room}` : "/projects"} className="text-link mt-12">See all projects</Link>

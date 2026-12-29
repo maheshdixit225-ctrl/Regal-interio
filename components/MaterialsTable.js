@@ -56,7 +56,6 @@ export default function MaterialsTable() {
             <div><dt>Works best</dt><dd>{material.best}</dd></div>
             <div><dt>Care</dt><dd>{material.care}</dd></div>
           </dl>
-          <p className={styles.note}>Design concept</p>
         </div>
       </div>
     </section>

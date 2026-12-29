@@ -1,0 +1,125 @@
+.section {
+  display: grid;
+  gap: 32px;
+  padding-block: 64px;
+  background: var(--color-plaster);
+}
+.sheet {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--color-cream);
+}
+.drawing {
+  position: absolute;
+  inset: -0.66% -0.66%;
+  width: 101.33%;
+  height: 102%;
+  pointer-events: none;
+}
+.drawing * {
+  fill: none;
+}
+.furniture {
+  stroke: var(--color-gold-ink);
+  stroke-width: 2px;
+  opacity: 0.75;
+}
+.walls {
+  stroke: var(--color-walnut);
+  stroke-width: 9px;
+  stroke-linecap: square;
+}
+.opening {
+  stroke: var(--color-cream);
+  stroke-width: 11px;
+}
+.swing {
+  stroke: var(--color-gold);
+  stroke-width: 2.5px;
+}
+
+.room {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  padding-inline: 4px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.main {
+  background: color-mix(in srgb, var(--color-gold) 24%, var(--color-cream));
+  font-weight: 700;
+}
+.room:hover {
+  background: color-mix(in srgb, var(--color-gold) 45%, var(--color-cream));
+}
+.room[aria-pressed="true"],
+.item[aria-pressed="true"] {
+  background: var(--color-gold);
+  color: var(--color-oxblood-deep);
+  font-weight: 700;
+}
+.room:focus-visible {
+  z-index: 1;
+  outline: 4px solid var(--color-oxblood);
+  outline-offset: -6px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.item {
+  min-height: 48px;
+  padding: 8px 14px;
+  background: var(--color-cream);
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+}
+.item.main {
+  background: color-mix(in srgb, var(--color-gold) 24%, var(--color-cream));
+}
+.item.main[aria-pressed="true"] {
+  background: var(--color-gold);
+}
+/* On a phone the plan is a picture with the chosen room lit, and the list below is what you tap */
+@media (max-width: 63.99rem) {
+  .room {
+    font-size: 0;
+  }
+}
+
+.one ul {
+  margin-top: 14px;
+}
+.one li {
+  padding-block: 10px;
+  border-top: 1px solid var(--color-gold-ink);
+}
+@media (min-width: 64rem) {
+  .section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
+    padding-block: 96px;
+  }
+  .intro {
+    grid-column: 1 / span 8;
+  }
+  .plan {
+    grid-column: 1 / span 8;
+    align-self: start;
+  }
+  .detail {
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+  }
+  .list {
+    display: none;
+  }
+}

@@ -22,7 +22,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="wrap py-20 lg:py-32" aria-labelledby="making-title">
+      <section className="wrap py-16 lg:py-24" aria-labelledby="making-title">
         <div className="grid-page gap-y-12">
           <Photo image={studio.makingImage} ratio="4 / 5" sizes="(min-width: 64rem) 32vw, 75vw" className="col-span-3 max-lg:order-2 lg:col-span-4" />
           <div className="col-span-4 lg:col-span-6 lg:col-start-6 lg:self-end">
@@ -39,7 +39,20 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="wrap bg-gold py-20 text-oxblood-deep lg:py-36" aria-labelledby="visit-title">
+      <section className="wrap bg-plaster py-16 lg:py-24" aria-labelledby="meeting-title">
+        <div className="grid-page gap-y-4">
+          <h2 id="meeting-title" className="display text-section col-span-4 lg:col-span-6">{studio.meetingHeading}</h2>
+          <p className="text-lead col-span-4 lg:col-span-5 lg:col-start-8 lg:self-end">{studio.meetingLead}</p>
+        </div>
+        {studio.meeting.map(({ title, items }) => (
+          <div key={title} className="mt-8 grid gap-x-8 gap-y-2 border-t border-gold-ink pt-6 lg:grid-cols-[3fr_9fr]">
+            <h3 className="display text-sub">{title}</h3>
+            <ul className="grid gap-x-10 gap-y-3 md:grid-cols-2">{items.map((item) => <li key={item} className="border-l-4 border-gold pl-4">{item}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="wrap bg-gold py-16 text-oxblood-deep lg:py-24" aria-labelledby="visit-title">
         <div className="grid-page gap-y-8">
           <h2 id="visit-title" className="display col-span-4 text-[clamp(2.75rem,6vw,6rem)] leading-none lg:col-span-6">{studio.visitHeading}</h2>
           <div className="col-span-4 lg:col-span-5 lg:col-start-8">

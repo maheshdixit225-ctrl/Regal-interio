@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navigation } from "@/content/navigation";
+import { roomLink, rooms } from "@/content/rooms";
 import { consultation, contactLinks, known, site } from "@/content/site";
 import styles from "./Footer.module.css";
 
@@ -16,12 +17,18 @@ export default function Footer() {
           <Link href="/" aria-label="Regal Interio, home">
             <Image src="/brand/logo-on-cream.png" alt="" width={1520} height={308} sizes="(min-width: 64rem) 420px, 280px" />
           </Link>
-          <p>Kitchens and wardrobes for homes in India, designed around the people who live there.</p>
+          <p>Complete home interiors in India, designed and made by one studio. Kitchens and wardrobes are our specialities.</p>
         </div>
 
         <nav aria-label="Footer" className={styles.column}>
           <h2>Explore</h2>
           {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+          <Link href="/#questions">Questions</Link>
+        </nav>
+
+        <nav aria-label="Rooms" className={`${styles.column} ${styles.rooms}`}>
+          <h2>Rooms</h2>
+          {rooms.filter((r) => !r.main).map((r) => <Link key={r.slug} href={roomLink(r)}>{r.name}</Link>)}
         </nav>
 
         <div className={styles.column}>
@@ -42,7 +49,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.base}>
-        <p>© {new Date().getFullYear()} {site.name}</p>
+        <p>© {new Date().getFullYear()} {site.name}. Photographs show design ideas.</p>
         <p className={styles.legal}>
           <Link href="/privacy">Privacy</Link>
           <Link href="/image-credits">Image credits</Link>

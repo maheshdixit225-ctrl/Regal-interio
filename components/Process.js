@@ -24,10 +24,12 @@ export default function Process() {
 
   return (
     <section id="how-it-works" className={`wrap -scroll-mt-7 lg:-scroll-mt-5 ${styles.section}`} aria-labelledby="process-title">
-      <h2 id="process-title" className={`display text-section ${styles.title}`}>{processIntro.heading}</h2>
+      <div className={styles.title}>
+        <h2 id="process-title" className="display text-section">{processIntro.heading}</h2>
+        <p className="text-lead mt-4">{processIntro.lead}</p>
+      </div>
       <div className={styles.sticky}>
         <ProcessDrawing step={step} sizes="40vw" />
-        <p className={styles.note}>Design concept</p>
       </div>
       <ol ref={list} className={styles.steps}>
         {steps.map((s, i) => (
@@ -39,6 +41,10 @@ export default function Process() {
               <span className={styles.number}>{i + 1}</span> {s.title}
             </h3>
             <p>{s.text}</p>
+            <dl className={styles.pair}>
+              <div><dt>You decide</dt><dd>{s.decide}</dd></div>
+              <div><dt>You receive</dt><dd>{s.receive}</dd></div>
+            </dl>
           </li>
         ))}
       </ol>

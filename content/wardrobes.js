@@ -16,6 +16,7 @@ export const wardrobes = {
   ],
 
   typesHeading: "Three ways in",
+  typesLead: "The space in front of the wardrobe decides most of it. Measure from the wall to the edge of the bed before you choose.",
   types: [
     { name: "Sliding", image: images.flutedGlass,
       text: "The doors need no floor space to open, so the bed can stand closer. You see one half of the wardrobe at a time.",

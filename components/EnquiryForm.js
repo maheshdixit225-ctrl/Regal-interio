@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { contactLinks, formKey } from "@/content/site";
 import { homeOptions, needOptions, readEnquiry, stageOptions, validateEnquiry } from "@/lib/enquiry";
 import { FORM_SUBJECT, FORM_URL, sendEnquiry } from "@/lib/send-enquiry";
@@ -19,26 +19,31 @@ const PROBLEMS = {
   unsure: "We could not confirm that your request reached us. Your answers are still here, so please check your connection and try again.",
 };
 
+// Two forms can be on one page (the pop-up and the section), so every id carries its form's own prefix
+const FormId = createContext("");
+
 function Field({ name, label, error, optional, textarea, prefix, ...props }) {
+  const id = `${useContext(FormId)}-${name}`;
   const Tag = textarea ? "textarea" : "input";
   const control = (
-    <Tag id={name} name={name} required={!optional} aria-invalid={error ? true : undefined} aria-describedby={error ? `${name}-error` : undefined} {...props} />
+    <Tag id={id} name={name} required={!optional} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} {...props} />
   );
   return (
     <div className={styles.field}>
-      <label htmlFor={name}>
+      <label htmlFor={id}>
         {label}
         {optional && <span className={styles.optional}> (optional)</span>}
       </label>
       {prefix ? <div className={styles.prefixed}><span>{prefix}</span>{control}</div> : control}
-      {error && <p id={`${name}-error`} className={styles.error}>{error}</p>}
+      {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
     </div>
   );
 }
 
 function Choice({ name, legend, hint, options, chosen = [], many, error, optional }) {
+  const id = `${useContext(FormId)}-${name}`;
   return (
-    <fieldset className={styles.choice} aria-describedby={error ? `${name}-error` : undefined}>
+    <fieldset className={styles.choice} aria-describedby={error ? `${id}-error` : undefined}>
       <legend>
         {legend}
         {(hint || optional) && <span className={styles.optional}> ({hint ?? "optional"})</span>}
@@ -51,7 +56,7 @@ function Choice({ name, legend, hint, options, chosen = [], many, error, optiona
           </label>
         ))}
       </div>
-      {error && <p id={`${name}-error`} className={styles.error}>{error}</p>}
+      {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
     </fieldset>
   );
 }
@@ -68,7 +73,8 @@ function Direct({ children }) {
   );
 }
 
-export default function EnquiryForm({ long = false, needs = [] }) {
+export default function EnquiryForm({ long = false, needs = [], direct = true }) {
+  const formId = useId();
   const [state, setState] = useState({ status: "idle" });
   const [ready, setReady] = useState(false); // without JavaScript the browser checks and posts the form itself
   const [errors, setErrors] = useState({});
@@ -115,6 +121,7 @@ export default function EnquiryForm({ long = false, needs = [] }) {
     setState({ status: "sending" });
     // People never see the botcheck box. Reported as a failure, never as a success.
     const status = data.get("botcheck") ? "failed" : await sendEnquiry(values);
+    if (status === "sent") try { sessionStorage.setItem("enquired", "1"); } catch {} // the pop-up then stays away
     setState({ status, name: values.name, phone: values.phone });
   };
 
@@ -148,7 +155,7 @@ export default function EnquiryForm({ long = false, needs = [] }) {
   );
 
   return (
-    <>
+    <FormId value={formId}>
       <form ref={form} action={FORM_URL} method="POST" onSubmit={onSubmit} noValidate={ready} className={styles.form}>
         <input type="hidden" name="access_key" value={formKey} />
         <input type="hidden" name="subject" value={FORM_SUBJECT} />
@@ -203,11 +210,11 @@ export default function EnquiryForm({ long = false, needs = [] }) {
         )}
 
         <div className={styles.trap} aria-hidden="true">
-          <label htmlFor="botcheck">Leave this empty</label>
-          <input type="checkbox" id="botcheck" name="botcheck" tabIndex={-1} autoComplete="off" />
+          <label htmlFor={`${formId}-botcheck`}>Leave this empty</label>
+          <input type="checkbox" id={`${formId}-botcheck`} name="botcheck" tabIndex={-1} autoComplete="off" />
         </div>
       </form>
-      <Direct>Would you sooner talk now?</Direct>
-    </>
+      {direct && <Direct>Would you sooner talk now?</Direct>}
+    </FormId>
   );
 }

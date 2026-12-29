@@ -11,7 +11,7 @@ export default function MobileMenu({ links, consultation, contacts }) {
 
   // Close if the window grows into the desktop layout
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 75rem)");
+    const desktop = window.matchMedia("(min-width: 78rem)");
     desktop.addEventListener("change", close);
     return () => desktop.removeEventListener("change", close);
   }, []);

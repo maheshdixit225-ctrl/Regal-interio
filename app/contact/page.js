@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Book a consultation",
-  description: "Book a design consultation with Regal Interio for your kitchen or wardrobes.",
+  description: "Book a design consultation with Regal Interio for your full home, kitchen, wardrobes or any other room.",
   path: "/contact",
   image: "contact",
 });
@@ -16,7 +16,7 @@ export default function ContactPage() {
   const hours = known(site.hours);
   const mapUrl = known(site.mapUrl);
   return (
-    <div className="wrap grid-page gap-y-12 bg-plaster pt-10 pb-20 lg:min-h-[calc(100svh-var(--header-h)-var(--bar-h))] lg:pt-20 lg:pb-32">
+    <div className="wrap grid-page gap-y-12 bg-plaster pt-10 pb-20 lg:min-h-[calc(100svh-var(--header-h)-var(--bar-h))] lg:pt-20 lg:pb-24">
       <div className="col-span-4 lg:col-span-7">
         <h1 className="display text-[clamp(2.75rem,6vw,6rem)] leading-none text-oxblood">Book a consultation</h1>
         <p className="text-lead measure mt-5 mb-8 lg:mb-10">Three short steps. Then we call you to fix a time.</p>
