@@ -1,18 +1,67 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { hero } from "@/content/home";
 import { consultation } from "@/content/site";
-import Threshold, { thresholdStyles } from "./Threshold";
+import styles from "./Hero.module.css";
+import { Leaf } from "./Threshold";
+import { useAutoplay } from "./useAutoplay";
 
+// The front door opens on every load and reload. Afterwards it stays open while the visitor moves between pages.
+const stayOpen = `setTimeout(function(){document.documentElement.dataset.door="open"},3000)`;
+const { slides } = hero;
+
+// The door swings open on a full-width picture, which then changes from room to room
 export default function Hero() {
+  const [current, setCurrent] = useState(0);
+  const [all, setAll] = useState(false); // the other pictures wait until the first one has had the network to itself
+  const auto = useAutoplay(() => setCurrent((n) => (n + 1) % slides.length), 5000);
+  const go = (n) => {
+    setAll(true);
+    auto.stop();
+    setCurrent((n + slides.length) % slides.length);
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => setAll(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <Threshold image={hero.image} labelledBy="hero-title">
-      <h1 id="hero-title" className="display text-hero">
-        {hero.headline}
-      </h1>
-      <p className={`text-lead ${thresholdStyles.lead}`}>{hero.lead}</p>
-      <Link href={consultation.href} className="button">
-        {consultation.label}
-      </Link>
-    </Threshold>
+    <section ref={auto.ref} className={styles.hero} aria-labelledby="hero-title">
+      <script dangerouslySetInnerHTML={{ __html: stayOpen }} />
+      <div className={styles.pictures}>
+        {slides.map(({ name, image, position }, i) => (i === 0 || all) && (
+          <Image key={name} src={image.src} alt={i === current ? image.alt : ""} aria-hidden={i === current ? undefined : true} fill sizes="100vw" quality={85}
+            preload={i === 0} loading={i ? "eager" : undefined} data-current={i === current || undefined} className={styles.picture} style={{ objectPosition: position }} />
+        ))}
+        <div className={styles.doors} aria-hidden="true">
+          <Leaf side="left" />
+          <Leaf side="right" />
+        </div>
+      </div>
+
+      <div className={styles.panel}>
+        <h1 id="hero-title" className="display text-[clamp(2.375rem,4vw,4rem)] leading-none">{hero.headline}</h1>
+        <div className={styles.captions}>
+          {slides.map(({ name, text, href, link }, i) => (
+            <p key={name} data-current={i === current || undefined}>
+              {text} <Link href={href}>{link}</Link>
+            </p>
+          ))}
+        </div>
+        <Link href={consultation.href} className="button">{consultation.label}</Link>
+        <div className={styles.controls} role="group" aria-label="Pictures">
+          {slides.map(({ name }, i) => (
+            <button key={name} type="button" aria-pressed={i === current} onClick={() => go(i)}>{name}</button>
+          ))}
+          <button type="button" className={styles.pause} onClick={auto.toggle} aria-label={auto.playing ? "Pause the pictures" : "Play the pictures"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={auto.playing ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z"} /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -4,8 +4,8 @@ export const kitchens = {
   title: "Kitchens",
   description: "Kitchen layouts, storage, hardware and finishes, designed for Indian cooking and made to the measurements of your home.",
   heading: "Kitchens that know how you cook",
-  lead: "Tadka at the hob, dough on the counter, three people looking for the same spoon. We plan for the real day and then make it beautiful.",
-  image: images.kitchenWide,
+  lead: "Tadka at the hob, dough on the counter, three people looking for the same spoon. We plan for the real day.",
+  image: images.kitchenSage,
 
   layoutsHeading: "Six plans, drawn to one scale",
   layoutsLead: "Every kitchen is a version of one of these. Compare the space each one needs with the room you have.",
@@ -31,16 +31,6 @@ export const kitchens = {
       space: "One clear wall of 8 to 11 ft (2400 to 3300 mm), with 4 ft (1200 mm) in front." },
   ],
 
-  heightsHeading: "Heights that save your back",
-  heightsLead: "These are the usual starting points. The counter is then raised or lowered to suit whoever cooks most.",
-  heights: [
-    ["Loft", "1 ft 8 in (520 mm)", "Closed units above 7 ft (2180 mm), for things you need twice a year."],
-    ["Wall units", "2 ft 4 in (720 mm)", "The lower two shelves are within easy reach, so daily plates and glasses go there."],
-    ["Clear space", "2 ft (600 mm)", "Room for a mixer and a tall pressure cooker, with a light under the unit."],
-    ["Counter", "2 ft 10 in (860 mm) from the floor", "Your elbow should sit a little above it when you roll a chapati."],
-    ["Plinth", "4 in (100 mm)", "Set back from the front, so you can stand close without stubbing your toes."],
-  ],
-
   storageHeading: "What the drawers are for",
   storageLead: "Storage is planned from a list of what you own. These are the parts most homes ask for.",
   storage: [
@@ -51,13 +41,7 @@ export const kitchens = {
     ["Loft storage", "Closed units up to the ceiling for festival thalis and spare suitcases."],
     ["Plinth", "A 4 inch (100 mm) recessed base that keeps water away from the cabinet and leaves room for your toes."],
   ],
-  storageImage: images.handles,
-
-  finishesHeading: "Finishes that can take a tadka",
-  finishes: [
-    { image: images.kitchenMarble, title: "Stone at the counter", text: "Granite and quartz take daily cooking. Marble is softer and suits an island or a splashback." },
-    { image: images.kitchenLacquer, title: "Plain fronts near the hob", text: "Flat lacquer or laminate wipes clean in one pass. Grooves and mouldings are better kept away from oil." },
-  ],
+  storageImage: images.kitchenLit,
 
   shuttersHeading: "Five shutter finishes, compared",
   shutters: [
@@ -70,7 +54,7 @@ export const kitchens = {
 
   pointsHeading: "Settle these before the tiles go up",
   pointsLead: "Moving a pipe or a socket is simple while the walls are open, and costly afterwards.",
-  pointsImage: images.kitchenCopper,
+  pointsImage: images.kitchenCoffee,
   points: [
     ["Water", "Inlet, drain and a point for the purifier, all inside the sink unit."],
     ["Gas", "A piped connection or a ventilated place for the cylinder, with a shut-off valve you can reach."],

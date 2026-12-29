@@ -15,33 +15,9 @@ export const wardrobes = {
     { id: "luggage", name: "Luggage", text: "A loft 2 ft (600 mm) high across the top holds suitcases and razais, away from daily use." },
   ],
 
-  typesHeading: "Three ways in",
-  typesLead: "The space in front of the wardrobe decides most of it. Measure from the wall to the edge of the bed before you choose.",
-  types: [
-    { name: "Sliding", image: images.flutedGlass,
-      text: "The doors need no floor space to open, so the bed can stand closer. You see one half of the wardrobe at a time.",
-      space: "Allow 26 inches (660 mm) of depth, including the tracks." },
-    { name: "Hinged", image: images.wardrobeFull,
-      text: "Everything is in view at once, and the inside of each door can hold a mirror or ties. It suits panelled and cane fronts.",
-      space: "Allow 24 inches (600 mm) of depth, and 3 ft (900 mm) clear in front." },
-    { name: "Walk-in", image: images.wardrobeShelves,
-      text: "A room of its own, so shutters become optional. Good lighting matters more here than anywhere else.",
-      space: "From 6 ft by 6 ft (1800 by 1800 mm) with units along two walls." },
-  ],
-
-  reachHeading: "Everything at the right height",
-  reachLead: "What you use daily should need neither a stool nor a bent back.",
-  // Millimetres from the floor to the top of each zone
-  reach: [
-    { name: "Loft", top: "9 ft (2740 mm)", size: 610, text: "Suitcases, razais and wedding outfits. Closed doors keep the dust off." },
-    { name: "Upper shelves", top: "7 ft (2130 mm)", size: 330, text: "Handbags and folded woollens, reached with a raised arm." },
-    { name: "Daily zone", top: "6 ft (1800 mm)", size: 1200, text: "Hanging clothes, sarees, jewellery and the drawers you open every morning. This is the best space in the wardrobe, so it is planned first." },
-    { name: "Low zone", top: "2 ft (600 mm)", size: 600, text: "Shoes, deep drawers and the locker. Pull-outs work better than shelves here, because you look down into them." },
-  ],
-
   frontsHeading: "Choosing the fronts",
-  frontsImage: images.caneDrawers,
-  frontsDetail: images.brassPanel,
+  frontsImage: images.wardrobeWalkInWide,
+  frontsDetail: images.wardrobeGlass,
   fronts: [
     ["Veneer", "Grain matched across the doors, so the wardrobe reads as one piece of wood."],
     ["Cane", "Lets air through. Backed with cloth or board if you would rather not see inside."],
@@ -68,7 +44,4 @@ export const wardrobes = {
     { q: "Do I need lights inside?", a: "They help most in deep or dark-coloured wardrobes. Strips set into the shelves light the clothes and not your eyes. A sensor switches them on when the door opens. Wiring must be planned before the wardrobe is fixed." },
     { q: "Can a wardrobe include a dresser or a study table?", a: "Yes. A dresser needs about 3 ft (900 mm) of width, a mirror with light on both sides, and a socket for the hair dryer. A table needs at least 20 in (500 mm) of depth." },
   ],
-
-  noteHeading: "Made for our weather",
-  note: "Monsoon damp and summer dust are the real enemies of a wardrobe. Back panels stand off outer walls, edges are sealed on all four sides, and brush strips close the gap between sliding doors. In a damp room, we suggest cane or louvred fronts so that the clothes can breathe.",
 };

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Consultation from "@/components/Consultation";
-import KitchenHeights from "@/components/KitchenHeights";
+import Gallery from "@/components/Gallery";
 import KitchenPlan from "@/components/KitchenPlan";
 import Photo from "@/components/Photo";
 import Questions from "@/components/Questions";
 import SelectedProjects from "@/components/SelectedProjects";
+import { kitchenGallery } from "@/content/home";
 import { images } from "@/content/images";
 import { kitchens } from "@/content/kitchens";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,8 +16,8 @@ export default function KitchensPage() {
   return (
     <>
       <section aria-labelledby="page-title">
-        <Photo image={kitchens.image} ratio="auto" sizes="100vw" preload className="[&>div]:h-[62svh] lg:[&>div]:h-[74svh]" />
-        <div className="wrap grid-page gap-y-5 pt-10 pb-20 lg:pt-14 lg:pb-18">
+        <Photo image={kitchens.image} ratio="auto" position="50% 60%" sizes="100vw" quality={85} preload className="[&>div]:h-[62svh] lg:[&>div]:h-[74svh]" />
+        <div className="wrap grid-page gap-y-5 py-10 lg:py-14">
           <h1 id="page-title" className="display col-span-4 text-[clamp(2.25rem,4.2vw,4.25rem)] leading-none text-oxblood lg:col-span-7">{kitchens.heading}</h1>
           <div className="col-span-4 lg:col-span-4 lg:col-start-9 lg:self-end">
             <p className="text-lead">{kitchens.lead}</p>
@@ -25,7 +26,9 @@ export default function KitchensPage() {
         </div>
       </section>
 
-      <section className="wrap pb-20 lg:pb-18" aria-labelledby="layouts-title">
+      <Gallery id="looks-title" {...kitchenGallery} items={[...kitchenGallery.items.slice(1), kitchenGallery.items[0]]} ground="bg-plaster" />
+
+      <section className="wrap py-12 lg:py-18" aria-labelledby="layouts-title">
         <div className="grid-page gap-y-4 pb-10 lg:pb-16">
           <h2 id="layouts-title" className="display text-section col-span-4 lg:col-span-6">{kitchens.layoutsHeading}</h2>
           <p className="text-lead col-span-4 lg:col-span-5">{kitchens.layoutsLead}</p>
@@ -37,37 +40,19 @@ export default function KitchensPage() {
         </div>
         <ul className="lg:grid lg:grid-cols-2 lg:gap-x-16">
           {kitchens.layouts.map((layout) => (
-            <li key={layout.name} className="grid gap-6 border-t border-gold py-8 lg:grid-cols-[1fr_1.1fr] lg:gap-8 lg:py-10">
-              <div className="lg:order-2">
+            <li key={layout.name} className="grid grid-cols-[40%_1fr] gap-5 border-t border-gold py-6 lg:grid-cols-[1fr_1.1fr] lg:gap-8 lg:py-10">
+              <div className="order-2">
                 <h3 className="display text-sub">{layout.name}</h3>
                 <p className="mt-2">{layout.suits}</p>
                 <p className="mt-3 font-medium">{layout.space}</p>
               </div>
-              <div className="lg:order-1"><KitchenPlan {...layout} /></div>
+              <div className="order-1"><KitchenPlan {...layout} /></div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="wrap bg-plaster py-12 lg:py-18" aria-labelledby="heights-title">
-        <div className="grid-page gap-y-10">
-          <div className="col-span-4 lg:col-span-5">
-            <h2 id="heights-title" className="display text-section">{kitchens.heightsHeading}</h2>
-            <p className="text-lead mt-5">{kitchens.heightsLead}</p>
-          </div>
-          <div className="col-span-4 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1"><KitchenHeights /></div>
-          <dl className="col-span-4 lg:col-span-5 lg:self-end">
-            {kitchens.heights.map(([name, size, text]) => (
-              <div key={name} className="border-t border-gold-ink py-4">
-                <dt className="flex flex-wrap justify-between gap-x-4"><span className="font-bold text-oxblood">{name}</span><span className="font-medium">{size}</span></dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="wrap pt-20 lg:pt-18" aria-labelledby="storage-title">
+      <section className="wrap pb-12 lg:pb-18" aria-labelledby="storage-title">
         <div className="grid-page gap-y-12">
           <div className="col-span-4 lg:col-span-4">
             <h2 id="storage-title" className="display text-section">{kitchens.storageHeading}</h2>
@@ -75,27 +60,14 @@ export default function KitchensPage() {
           </div>
           <dl className="col-span-4 lg:col-span-7 lg:col-start-6">
             {kitchens.storage.map(([term, text]) => (
-              <div key={term} className="border-t border-gold py-5 lg:grid lg:grid-cols-[2fr_5fr] lg:gap-6">
+              <div key={term} className="border-t border-gold py-4 lg:grid lg:grid-cols-[2fr_5fr] lg:gap-6">
                 <dt className="font-medium">{term}</dt>
                 <dd>{text}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <Photo image={kitchens.storageImage} ratio="21 / 9" sizes="(min-width: 64rem) 75vw, 100vw" className="mt-12 -mr-[var(--margin)] pb-10 lg:mt-10 lg:ml-[25%] lg:pb-0" />
-      </section>
-
-      <section className="wrap py-12 lg:py-18" aria-labelledby="finishes-title">
-        <div className="grid-page gap-y-14">
-          <h2 id="finishes-title" className="display text-section col-span-4 lg:col-span-4 lg:col-start-9">{kitchens.finishesHeading}</h2>
-          {kitchens.finishes.map(({ image, title, text }, i) => (
-            <div key={title} className={i ? "col-span-3 col-start-2 lg:col-span-4 lg:col-start-9 lg:self-end" : "col-span-4 lg:col-span-7 lg:row-span-2 lg:row-start-1"}>
-              <Photo image={image} ratio={i ? "3 / 4" : "1 / 1"} sizes={i ? "(min-width: 64rem) 32vw, 75vw" : "(min-width: 64rem) 58vw, 100vw"} />
-              <h3 className="display text-sub mt-4">{title}</h3>
-              <p className="measure mt-1">{text}</p>
-            </div>
-          ))}
-        </div>
+        <Photo image={kitchens.storageImage} ratio="21 / 9" sizes="(min-width: 64rem) 75vw, 100vw" className="mt-10 -mr-[var(--margin)] lg:ml-[25%]" />
       </section>
 
       <section className="wrap bg-gold py-12 text-oxblood-deep lg:py-18" aria-labelledby="shutters-title">
@@ -121,7 +93,7 @@ export default function KitchensPage() {
 
       <section className="wrap py-12 lg:py-0" aria-labelledby="points-title">
         <div className="grid-page gap-y-10">
-          <Photo image={kitchens.pointsImage} ratio="5 / 7" sizes="(min-width: 64rem) 42vw, 75vw" className="col-span-3 max-lg:order-2 lg:col-span-5 lg:-ml-[var(--margin)] lg:pb-14 lg:[&>figcaption]:pl-[var(--margin)]" />
+          <Photo image={kitchens.pointsImage} ratio="5 / 7" sizes="(min-width: 64rem) 42vw, 75vw" className="col-span-3 max-lg:order-2 lg:col-span-5 lg:-ml-[var(--margin)] lg:self-center" />
           <div className="col-span-4 lg:col-span-6 lg:col-start-7 lg:self-center lg:py-18">
             <h2 id="points-title" className="display text-section">{kitchens.pointsHeading}</h2>
             <p className="text-lead mt-5">{kitchens.pointsLead}</p>

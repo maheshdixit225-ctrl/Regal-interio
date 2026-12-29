@@ -1,6 +1,6 @@
 const nextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"], qualities: [75, 88] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85, 88] },
   headers: async () => [
     {
       source: "/:path*",

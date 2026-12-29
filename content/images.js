@@ -1,35 +1,42 @@
-// Every photograph on the site. All are licensed stock until real Regal Interio photographs arrive.
+// Every picture on the site: licensed stock photographs and 3D views drawn for this website
+// (scripts/render-rooms.py), until photographs of real Regal Interio homes arrive.
 // They show ideas, not finished work by the studio; /image-credits and the footer say so.
 const stock = (file, width, height, alt) => ({ src: `/images/${file}.jpg`, width, height, alt });
+const view = stock;
 const swatch = (file, width, height, alt) => ({ src: `/images/${file}.jpg`, width, height, alt });
 
 export const images = {
+  // Kitchens
+  kitchenSage: stock("kitchen-sage-island", 2600, 1623, "A sage green kitchen with a long white island, wooden stools and glass globe lamps"),
+  kitchenWhite: stock("kitchen-white-marble", 2200, 1467, "A white kitchen with a marble wall, a stone-clad island and a herringbone wood floor"),
+  kitchenClassic: stock("kitchen-classic", 2000, 1500, "A classic pale kitchen with panelled doors, glass-fronted units and a lit ceiling recess"),
+  kitchenOpen: stock("kitchen-open", 2200, 1491, "An open kitchen with a white island and orange chairs beside a garden window"),
+  kitchenTeal: stock("kitchen-teal", 2200, 1437, "A white and teal family kitchen with a dining counter and hanging lamps"),
+  kitchenLit: stock("kitchen-lit-counter", 2000, 1500, "A dark kitchen corner with a strip of warm light under the wall units and a wooden counter"),
+  kitchenCoffee: stock("kitchen-coffee-niche", 2000, 1331, "A coffee corner in a black kitchen, with a lit wooden back panel and small shelves"),
+  // Wardrobes
+  wardrobeSliding: view("wardrobe-sliding", 1800, 1800, "A sliding wardrobe with slatted walnut doors, a bronze mirror band and a lit hanging section"),
+  wardrobeHinged: view("wardrobe-hinged", 1800, 1800, "A green wardrobe up to the ceiling with panelled doors, brass handles and an open tower for shoes and bags"),
+  wardrobeGlass: view("wardrobe-glass", 1800, 1800, "A lit walnut wardrobe behind brass-framed glass doors, between fluted cream shutters"),
+  wardrobeWalkIn: view("wardrobe-walk-in", 1800, 1800, "A walk-in wardrobe in walnut with lit shelves and an island of drawers"),
+  wardrobeDresser: view("wardrobe-dresser", 1800, 1800, "Teak and cream wardrobe doors on both sides of a dresser with a round lit mirror"),
+  wardrobeWalkInWide: view("wardrobe-walk-in-wide", 2400, 1350, "A walk-in wardrobe with walnut units on three sides, clothes in order and an island in the middle"),
+  // Rooms
+  livingGarden: stock("living-room-garden", 2600, 1614, "A bright living room with pale sofas, green chairs, a tall wooden cabinet and garden windows"),
+  bedroomWalnut: view("bedroom-walnut", 2400, 1350, "A bedroom with a padded headboard between slatted walnut panels, hanging globe lamps and a cream wardrobe"),
+  diningTeal: stock("dining-teal-chairs", 2200, 1835, "A wooden dining table laid for four, with teal velvet chairs and a slatted oak panel behind"),
+  bathTwin: stock("bathroom-twin-vanity", 2200, 1467, "A bathroom with two dark wood vanities, tall mirrors and wall lamps"),
+  studyTeal: stock("study-teal", 2200, 1414, "A study with a teal wall, open white bookshelves, a sofa and a desk by the window"),
+  foyerWalnut: view("foyer-walnut", 1800, 1800, "An entrance with a hanging walnut shoe cabinet, a round lit mirror and slatted panelling"),
+  poojaJaali: view("pooja-jaali", 1800, 1800, "A teak pooja unit with a lit white jaali, a stone platform, brass lamps and a marigold garland"),
+  childrenRoom: view("children-room", 1800, 1800, "A children's room with a day bed over drawers, house-shaped shelves and a study table"),
+  // Details and earlier photographs
   heroKitchen: stock("hero-kitchen-walnut", 1333, 2800, "A walnut kitchen with lit glass cabinets above a dark veined marble counter"),
-  kitchenWide: stock("kitchen-walnut-wide", 2400, 1521, "A wall of walnut cabinets with lit glass fronts, a marble splashback and a black tap"),
-  kitchenCabinet: stock("kitchen-walnut-cabinet", 1500, 1271, "Glass-fronted walnut wall cabinets lit from inside, holding wine glasses"),
-  kitchenMarble: stock("kitchen-marble-counter", 1500, 1529, "Dark veined marble running up the wall and along the counter of a kitchen"),
-  kitchenCopper: stock("kitchen-copper", 1700, 2061, "A dark kitchen island with a copper sink and tap, and tall cabinets behind"),
   kitchenLacquer: stock("kitchen-lacquer", 1330, 1900, "A kitchen island with plain deep brown lacquered fronts and a brass-coloured rail"),
-  wardrobeDoor: stock("wardrobe-door", 1500, 3150, "An open wardrobe with lit shelves above a hanging rail and drawers below"),
   wardrobeFull: stock("wardrobe-full", 1600, 2397, "A finished wardrobe with a glass door, lit shelves, a hanging rail and drawers"),
-  wardrobeShelves: stock("wardrobe-shelves", 1500, 1257, "Three lit shelves and a wooden hanging rail inside a wardrobe"),
-  dovetail: stock("dovetail", 1200, 1163, "Two pieces of oak joined at the corner with small hand-cut dovetails"),
   dovetailBench: stock("dovetail-bench", 1400, 1087, "A large dovetail joint in pale hardwood on a workbench"),
-  handles: stock("handles", 1600, 845, "Wooden drawer fronts fitted with many different metal handles"),
   caneDrawers: stock("cane-drawers", 1800, 1436, "A chest of drawers in dark wood with woven cane panels"),
   flutedGlass: stock("fluted-glass", 1500, 1069, "The corner of a fluted glass panel held in a slim metal frame"),
-  brassPanel: stock("panel-brass", 1500, 1332, "Dark panelling with fine brass inlay and a brass wall lamp"),
-  keralaDoor: stock("kerala-door", 1400, 2940, "A dark timber double door with brass straps, inside a historic house in Kerala"),
-  homeHall: stock("home-hall-doorway", 1333, 2800, "A bright double-height home with a dining table, hanging lamps, a staircase and a doorway to the next room"),
-  diningHall: stock("dining-hall", 2200, 1349, "An open dining hall with green chairs, marble floor, a wooden ceiling panel and a view through to the next room"),
-  entranceScreen: stock("entrance-screen", 1300, 1660, "A copper-coloured screen with fluted glass and cane, beside an entrance with a wooden cabinet"),
-  livingRoom: stock("living-room-lamps", 2000, 1320, "A living room in the evening, with a blue velvet sofa and four brass lamps glowing against panelled walls"),
-  bedroom: stock("bedroom-headboard", 2000, 1570, "A bedroom with a dark wood bed, an arched panelled headboard and a patterned rug"),
-  bathMirror: stock("bathroom-mirror", 1300, 2155, "A bathroom basin below a mirror lit on all sides, against green and cream mosaic tiles"),
-  carvedTeak: stock("carved-teak-door", 1300, 2046, "A carved teak door panel with an elephant and lotus border"),
-  childrenBunk: stock("children-bunk", 1800, 1502, "A bright room with a dark wooden bunk bed and a small table with two chairs"),
-  headboardTimber: stock("headboard-timber", 1800, 1335, "A bed with a headboard made of patterned timber in three peaks, and a hanging light on each side"),
-  studyShelves: stock("study-shelves", 1300, 1733, "Wooden bookshelves with books arranged by colour, in front of a stone wall"),
   swatchWalnut: swatch("swatch-walnut", 1200, 1755, ""),
   swatchLacquer: swatch("swatch-lacquer", 800, 800, ""),
   swatchGlass: swatch("swatch-glass", 900, 1200, ""),

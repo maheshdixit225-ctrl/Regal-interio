@@ -8,7 +8,7 @@ export const services = [
     one: "Kitchen",
     sentence: "Planned around how you cook, from the masala drawer beside the hob to loft storage at the ceiling.",
     link: "See kitchens",
-    image: images.kitchenCopper,
+    image: images.kitchenSage,
   },
   {
     slug: "wardrobes",
@@ -16,6 +16,6 @@ export const services = [
     one: "Wardrobe",
     sentence: "Sliding, hinged or walk-in, with a measured place for sarees, shoes and luggage.",
     link: "See wardrobes",
-    image: images.wardrobeDoor,
+    image: images.wardrobeWalkIn,
   },
 ];

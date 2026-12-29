@@ -49,7 +49,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.base}>
-        <p>© {new Date().getFullYear()} {site.name}. Photographs show design ideas.</p>
+        <p>© {new Date().getFullYear()} {site.name}. Pictures show design ideas.</p>
         <p className={styles.legal}>
           <Link href="/privacy">Privacy</Link>
           <Link href="/image-credits">Image credits</Link>

@@ -8,7 +8,7 @@ export const studio = {
     "Regal Interio designs and makes complete home interiors in India. Kitchens and wardrobes are our specialities. They are the hardest-working joinery in any house, opened every day, by everyone, for years.",
     "We bring the same care to the rest of the home. We begin with the people in it: who cooks, who works late, who needs a quiet pooja corner, how many sarees there are and where the suitcases go. The drawings follow from the answers.",
   ],
-  image: images.brassPanel,
+  image: images.foyerWalnut,
 
   makingHeading: "How we like things made",
   making: [

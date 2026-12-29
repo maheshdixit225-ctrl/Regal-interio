@@ -1,17 +1,19 @@
 import Link from "next/link";
 import Consultation from "@/components/Consultation";
 import FloorLine from "@/components/FloorLine";
-import FloorPlan from "@/components/FloorPlan";
+import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
-import IncludedStages from "@/components/IncludedStages";
 import MaterialsTable from "@/components/MaterialsTable";
-import Photo from "@/components/Photo";
 import Process from "@/components/Process";
 import Questions from "@/components/Questions";
+import RoomWall from "@/components/RoomWall";
 import SelectedProjects from "@/components/SelectedProjects";
-import TwoRooms from "@/components/TwoRooms";
+import { kitchenGallery, planNote, wardrobeGallery } from "@/content/home";
 import { projects } from "@/content/projects";
-import { cost, homes, intro } from "@/content/whole-home";
+import { contactLinks } from "@/content/site";
+import { intro } from "@/content/whole-home";
+
+const whatsapp = contactLinks.find(({ kind }) => kind === "whatsapp");
 
 export default function HomePage() {
   return (
@@ -19,59 +21,28 @@ export default function HomePage() {
       <Hero />
 
       <section className="wrap py-12 lg:py-18" aria-labelledby="intro-title">
-        <div className="grid-page gap-y-8">
-          <Photo image={intro.image} ratio="4 / 3" sizes="(min-width: 64rem) 52vw, 100vw" className="col-span-4 max-lg:order-2 lg:col-span-6 lg:-ml-[var(--margin)] lg:self-center" />
-          <div className="col-span-4 lg:col-span-6 lg:col-start-7 lg:self-center">
-            <h2 id="intro-title" className="display text-section text-oxblood">{intro.heading}</h2>
-            <p className="text-lead mt-5">{intro.text[0]}</p>
-            <p className="mt-4">{intro.text[1]}</p>
-            <p className="mt-5 border-l-4 border-gold pl-5 font-medium">{intro.homes}</p>
-            <Link href="/home-interiors" className="text-link mt-4">{intro.link}</Link>
+        <div className="grid-page items-end gap-y-4 pb-8 lg:pb-10">
+          <h2 id="intro-title" className="display text-section col-span-4 text-oxblood lg:col-span-6">{intro.heading}</h2>
+          <div className="col-span-4 lg:col-span-5 lg:col-start-8">
+            <p className="text-lead">{intro.text}</p>
+            <Link href="/home-interiors" className="text-link mt-1">{intro.link}</Link>
           </div>
         </div>
+        <RoomWall />
       </section>
 
-      <FloorPlan />
-      <TwoRooms />
-      <IncludedStages />
+      <Gallery id="kitchens-title" {...kitchenGallery} link={{ href: "/kitchens", label: "See kitchens" }} ground="bg-plaster" />
+      <Gallery id="wardrobes-title" {...wardrobeGallery} link={{ href: "/wardrobes", label: "See wardrobes" }} />
       <MaterialsTable />
       <SelectedProjects />
       <FloorLine from={projects.length ? "bg-cream" : "bg-plaster"} />
       <Process />
 
-      <section className="wrap bg-plaster py-12 lg:py-18" aria-labelledby="homes-title">
-        <div className="grid-page gap-y-4">
-          <h2 id="homes-title" className="display text-section col-span-4 lg:col-span-6">{homes.heading}</h2>
-          <p className="text-lead col-span-4 lg:col-span-5 lg:col-start-8 lg:self-end">{homes.lead}</p>
-        </div>
-        <ul className="mt-8 lg:mt-10">
-          {homes.types.map(([name, word, text, first]) => (
-            <li key={name} className="grid gap-x-8 gap-y-2 border-t border-gold-ink py-6 lg:grid-cols-[3fr_5fr_4fr] lg:py-7">
-              <h3 className="display text-sub">{name}</h3>
-              <p><strong>{word}.</strong> {text}</p>
-              <p className="lg:border-l-4 lg:border-gold lg:pl-6"><strong>We start with</strong><br />{first}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="wrap py-12 lg:py-18" aria-labelledby="cost-title">
-        <div className="grid-page gap-y-8">
-          <div className="col-span-4 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-            <h2 id="cost-title" className="display text-section">{cost.heading}</h2>
-            <p className="text-lead mt-5">{cost.lead}</p>
-          </div>
-          <ul className="col-span-4 lg:col-span-8 lg:pl-8">
-            {cost.factors.map(([name, more, less]) => (
-              <li key={name} className="border-t border-gold py-5">
-                <h3 className="font-bold text-oxblood">{name}</h3>
-                <div className="mt-2 grid gap-x-8 gap-y-3 md:grid-cols-2">
-                  <p><span className="font-medium text-gold-ink">Costs more</span><br />{more}</p>
-                  <p><span className="font-medium text-gold-ink">Costs less</span><br />{less}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+      <section className="wrap bg-gold py-12 text-oxblood-deep" aria-labelledby="note-title">
+        <div className="grid-page items-center gap-y-5">
+          <h2 id="note-title" className="display text-section col-span-4 lg:col-span-5">{planNote.heading}</h2>
+          <p className="text-lead col-span-4 lg:col-span-4">{planNote.text}</p>
+          {whatsapp && <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className="button col-span-4 justify-self-start lg:col-span-3 lg:justify-self-end">Send on WhatsApp</a>}
         </div>
       </section>
 

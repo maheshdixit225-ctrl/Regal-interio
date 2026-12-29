@@ -48,7 +48,7 @@ export default function Enquire() {
         onClick={(event) => event.target === dialog.current && dialog.current.close()}>
         {open && (
           <div className={styles.inner}>
-            <div className={styles.picture}><Image src={images.homeHall.src} alt="" fill sizes="300px" /></div>
+            <div className={styles.picture}><Image src={images.wardrobeGlass.src} alt="" fill sizes="300px" /></div>
             <div className={styles.body}>
               <button type="button" className={styles.close} aria-label="Close the form" onClick={() => dialog.current.close()}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>

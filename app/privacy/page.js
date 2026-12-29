@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <div className="measure">
         <p className="text-lead">This page says what happens to the details you send us through this website.</p>
         <h2 className="display text-sub">What the form collects</h2>
-        <p>The consultation form asks for your name, phone number, city and what you need. You may add your email address, the kind of home, its stage and any notes.</p>
+        <p>The consultation form asks for your name, phone number, city, PIN code and what you need. You may add your email address, the kind of home, its stage and any notes.</p>
         <h2 className="display text-sub">How we use it</h2>
         <p>The form is delivered to our email by a service called Web3Forms, so your details pass through its servers. We use them to call you and arrange a consultation. This website does not keep a copy of its own.</p>
         <h2 className="display text-sub">Cookies and tracking</h2>

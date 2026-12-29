@@ -40,8 +40,8 @@ for (let i = 0; i < 5; i++) {
 ok("process drawing develops", seen.join() === "0,1,2,3,4", seen.join());
 
 // Questions
-await p.locator("summary").first().focus(); await p.keyboard.press("Enter");
-ok("question opens by keyboard", await p.locator("details").first().evaluate((d) => d.open));
+await p.locator("#questions summary").nth(1).focus(); await p.keyboard.press("Enter");
+ok("question opens by keyboard", await p.locator("#questions details").nth(1).evaluate((d) => d.open));
 
 // Short form, empty then unsendable
 await p.locator("form").getByRole("button", { name: "Book a consultation" }).click();
@@ -49,7 +49,7 @@ await p.waitForTimeout(200); // focus moves on the next frame
 ok("empty form shows errors and moves focus", (await p.getByText("Please choose at least one.").isVisible()) && (await p.evaluate(() => document.activeElement.name)) === "needs");
 const fillShort = async (page) => {
   await page.getByRole("checkbox", { name: "Kitchen" }).check(); await page.getByRole("checkbox", { name: "Wardrobe" }).check();
-  await page.getByLabel("Name").fill("Test Person"); await page.getByLabel("Phone").fill("98765 43210"); await page.getByLabel("City").fill("Pune");
+  await page.getByLabel("Name").fill("Test Person"); await page.getByLabel("Phone").fill("98765 43210"); await page.getByLabel("City").fill("Pune"); await page.getByLabel("PIN code").fill("411001");
   await page.getByRole("button", { name: "Book a consultation" }).click();
 };
 // The form service is always imitated here, so running the checks never sends a real enquiry
@@ -70,7 +70,9 @@ const fillLong = async (page) => {
   const next = () => page.getByRole("button", { name: "Continue" }).click();
   await next();
   ok("long form: step 1 checked", await page.getByText("which city the home is in").isVisible());
-  await page.getByRole("radio", { name: "Villa" }).check(); await page.getByLabel("City").fill("Jaipur"); await page.keyboard.press("Enter");
+  await page.getByRole("radio", { name: "Villa" }).check(); await page.getByLabel("City").fill("Jaipur"); await page.getByLabel("PIN code").fill("3020"); await next();
+  ok("bad PIN code is caught", await page.getByText("It has 6 digits").isVisible());
+  await page.getByLabel("PIN code").fill("302 001"); await page.keyboard.press("Enter");
   await page.getByLabel(/Anything we should know/).waitFor({ state: "visible" });
   await next();
   ok("long form: step 2 checked", await page.getByText("Please choose at least one.").isVisible());
@@ -88,7 +90,7 @@ const fillLong = async (page) => {
 const m1 = await fresh(); await answer(m1, 200, { success: true }); await m1.goto(`${url}/contact`); await fillLong(m1);
 await m1.getByText("Your request has reached us").waitFor({ timeout: 15000 });
 const last = sent.at(-1);
-ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last.Needs === "Full home, Other rooms" && last.Phone === "+91 98765 43210" && last.Home === "Villa" && last.Notes === "Loft over the door" && !!last.access_key);
+ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last["PIN code"] === "302001" && last.Needs === "Full home, Other rooms" && last.Phone === "+91 98765 43210" && last.Home === "Villa" && last.Notes === "Loft over the door" && !!last.access_key);
 const before = sent.length;
 const trap = await fresh(); await answer(trap, 200, { success: true }); await trap.goto(url);
 await trap.locator("[name=botcheck]").evaluate((e) => (e.checked = true)); await fillShort(trap);
@@ -105,7 +107,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   const quiet = !(await box.isVisible());
   await q.reload(); await box.waitFor({ timeout: 6000 }); await box.getByRole("button", { name: "Close the form" }).click();
   await q.getByRole("link", { name: "Enquire now" }).click(); await box.waitFor();
-  await box.getByRole("checkbox", { name: "Full home" }).check(); await box.getByLabel("Name").fill("Asha"); await box.getByLabel("Phone").fill("9876543210"); await box.getByLabel("City").fill("Pune");
+  await box.getByRole("checkbox", { name: "Full home" }).check(); await box.getByLabel("Name").fill("Asha"); await box.getByLabel("Phone").fill("9876543210"); await box.getByLabel("City").fill("Pune"); await box.getByLabel("PIN code").fill("411001");
   await box.getByRole("button", { name: "Book a consultation" }).click(); await box.getByText("Your request has reached us").waitFor();
   await q.reload(); await q.waitForTimeout(3500);
   ok(`pop-up at ${width}: load, Escape, page change, reload, tab, send, then stays away`, closed && quiet && !(await box.isVisible()), JSON.stringify({ closed, quiet }));
@@ -115,11 +117,11 @@ const wa = await p.getByRole("link", { name: /WhatsApp \(opens/ }).getAttribute(
 ok("WhatsApp button", wa.startsWith("https://wa.me/918307112868"));
 
 // Floor plan by keyboard and by touch
-await p.goto(url); await p.locator("[data-plan]").getByRole("button", { name: "Pooja" }).focus(); await p.keyboard.press("Enter");
-ok("floor plan by keyboard", await p.getByRole("heading", { name: "Pooja room" }).isVisible());
-const touch = await fresh({ viewport: { width: 390, height: 844 }, hasTouch: true }); await touch.goto(url);
+await p.goto(`${url}/home-interiors`); await p.locator("[data-plan]").getByRole("button", { name: "Pooja" }).focus(); await p.keyboard.press("Enter");
+ok("floor plan by keyboard", await p.locator("#room-detail").getByRole("heading", { name: "Pooja room" }).isVisible());
+const touch = await fresh({ viewport: { width: 390, height: 844 }, hasTouch: true }); await touch.goto(`${url}/home-interiors`);
 await touch.getByRole("group", { name: "Rooms", exact: true }).getByRole("button", { name: "Study" }).tap();
-ok("floor plan by touch", await touch.getByRole("heading", { name: "Study", exact: true }).isVisible());
+ok("floor plan by touch", await touch.locator("#room-detail").getByRole("heading", { name: "Study", exact: true }).isVisible());
 
 // Wardrobe
 const w = await fresh(); await w.goto(`${url}/wardrobes`); await w.waitForTimeout(2300);
@@ -129,9 +131,19 @@ await w.screenshot({ path: "screenshots/wardrobe-open.png" });
 await w.getByRole("button", { name: "Close the doors" }).click(); await w.waitForTimeout(700); await w.screenshot({ path: "screenshots/wardrobe-mid.png" });
 await w.waitForTimeout(1300); await w.screenshot({ path: "screenshots/wardrobe-closed.png" });
 
-// Two rooms hover
-await p.locator("article").first().scrollIntoViewIfNeeded(); await p.locator("article").first().hover(); await p.waitForTimeout(1000);
-await p.screenshot({ path: "screenshots/rooms-hover.png" });
+// Front banner: changes by itself, can be paused and chosen; the gallery moves by its arrows
+await p.goto(url); await p.mouse.move(1430, 500);
+const shown = () => p.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent();
+const start = await shown(); await p.waitForTimeout(7000);
+ok("banner changes by itself", (await shown()) !== start);
+await p.getByRole("group", { name: "Pictures" }).getByRole("button", { name: "Bedrooms" }).click(); await p.mouse.move(1430, 500); await p.waitForTimeout(6500);
+ok("banner stays on a chosen picture", (await shown()) === "Bedrooms" && await p.getByRole("button", { name: "Play the pictures" }).isVisible());
+const row = p.getByRole("list", { name: "Wardrobes, five ways" });
+await p.getByRole("button", { name: "Next: Wardrobes" }).click(); await p.waitForTimeout(1200);
+ok("gallery moves by its arrow", (await row.evaluate((e) => e.scrollLeft)) > 100);
+const small = await fresh({ popup: true, viewport: { width: 1366, height: 600 } }); await small.goto(url); await small.getByRole("dialog").waitFor({ timeout: 6000 }); await small.waitForTimeout(600);
+ok("pop-up fits a small laptop without scrolling", await small.getByRole("dialog").evaluate((e) => e.scrollHeight <= e.clientHeight + 1), JSON.stringify(await small.getByRole("dialog").evaluate((e) => [e.scrollHeight, e.clientHeight])));
+await small.screenshot({ path: "screenshots/popup-1366.png" });
 
 // Phone menu
 const m = await fresh({ viewport: { width: 390, height: 844 } }); await m.goto(url);

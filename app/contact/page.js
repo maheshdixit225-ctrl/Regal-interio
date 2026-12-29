@@ -23,7 +23,7 @@ export default function ContactPage() {
         <div className="-mx-2 bg-cream px-5 py-8 lg:mx-0 lg:p-14"><EnquiryForm long /></div>
       </div>
       <aside className="col-span-2 lg:col-span-3 lg:col-start-10" aria-label="Other ways to reach us">
-        <Photo image={images.keralaDoor} ratio="door" sizes="(min-width: 64rem) 24vw, 50vw" />
+        <Photo image={images.wardrobeHinged} ratio="door" sizes="(min-width: 64rem) 24vw, 50vw" />
         {(address || hours) && (
           <address className="mt-6 grid justify-items-start gap-1 not-italic max-lg:w-[calc(100vw-2*var(--margin))]">
             {address && <span>{address}</span>}

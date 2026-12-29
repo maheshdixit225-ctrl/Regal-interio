@@ -9,8 +9,8 @@ export default function Questions({ items = faqs, heading = "Asked at almost eve
     <section id="questions" className={`wrap -scroll-mt-7 lg:-scroll-mt-5 ${styles.section}`} aria-labelledby="questions-title">
       <h2 id="questions-title" className={`display text-section ${styles.title}`}>{heading}</h2>
       <div className={styles.list}>
-        {answered.map(({ q, a }) => (
-          <details key={q}>
+        {answered.map(({ q, a }, i) => (
+          <details key={q} open={i === 0}>
             <summary>{q}</summary>
             <p>{a}</p>
           </details>

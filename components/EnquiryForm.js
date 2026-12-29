@@ -8,7 +8,7 @@ import { FORM_SUBJECT, FORM_URL, sendEnquiry } from "@/lib/send-enquiry";
 import styles from "./EnquiryForm.module.css";
 
 const STEPS = [
-  { title: "Your home", fields: ["home", "stage", "city"] },
+  { title: "Your home", fields: ["home", "stage", "city", "pin"] },
   { title: "Your needs", fields: ["needs", "notes"] },
   { title: "Your details", fields: ["name", "phone", "email"] },
 ];
@@ -143,6 +143,7 @@ export default function EnquiryForm({ long = false, needs = [], direct = true })
 
   const needsField = <Choice name="needs" legend="What do you need?" hint="choose one or more" options={needOptions} chosen={needs} many error={errors.needs} />;
   const city = <Field name="city" label="City" autoComplete="address-level2" autoCapitalize="words" error={errors.city} maxLength={80} />;
+  const pin = <Field name="pin" label="PIN code" inputMode="numeric" autoComplete="postal-code" error={errors.pin} maxLength={10} />;
   const name = <Field name="name" label="Name" autoComplete="name" autoCapitalize="words" error={errors.name} maxLength={80} />;
   const phone = <Field name="phone" label="Phone" prefix="+91" type="tel" inputMode="tel" autoComplete="tel-national" error={errors.phone} maxLength={24} />;
   const submit = (
@@ -183,7 +184,7 @@ export default function EnquiryForm({ long = false, needs = [], direct = true })
             <div data-panel hidden={step !== 0} className={styles.panel}>
               <Choice name="home" legend="What kind of home is it?" options={homeOptions} optional />
               <Choice name="stage" legend="Where are you with it?" options={stageOptions} optional />
-              {city}
+              <div className={styles.pair}>{city}{pin}</div>
             </div>
             <div data-panel hidden={step !== 1} className={styles.panel}>
               {needsField}
@@ -203,8 +204,7 @@ export default function EnquiryForm({ long = false, needs = [], direct = true })
         ) : (
           <>
             {needsField}
-            {name}
-            <div className={styles.pair}>{phone}{city}</div>
+            <div className={styles.pair}>{name}{phone}{city}{pin}</div>
             {submit}
           </>
         )}

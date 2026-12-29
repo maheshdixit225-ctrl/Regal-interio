@@ -35,16 +35,12 @@ export default function Process() {
         {steps.map((s, i) => (
           <li key={s.title} data-current={i === step || undefined}>
             <div className={styles.own}>
-              <ProcessDrawing step={i} sizes="70vw" />
+              <ProcessDrawing step={i} sizes="34vw" />
             </div>
             <h3 className="display text-sub">
               <span className={styles.number}>{i + 1}</span> {s.title}
             </h3>
             <p>{s.text}</p>
-            <dl className={styles.pair}>
-              <div><dt>You decide</dt><dd>{s.decide}</dd></div>
-              <div><dt>You receive</dt><dd>{s.receive}</dd></div>
-            </dl>
           </li>
         ))}
       </ol>
