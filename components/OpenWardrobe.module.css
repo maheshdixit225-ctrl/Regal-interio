@@ -5,8 +5,10 @@
   padding-block: 40px 56px;
   background: var(--color-oxblood);
   color: var(--color-cream);
+  --focus: var(--color-gold);
 }
 .title {
+  color: var(--color-gold);
   font-size: clamp(2.75rem, 6vw, 6rem);
   line-height: 1;
 }
@@ -31,8 +33,8 @@
   color: var(--color-plaster);
 }
 .choices button[aria-pressed="true"] {
-  background: var(--color-cream);
-  color: var(--color-oxblood);
+  background: var(--color-gold);
+  color: var(--color-oxblood-deep);
   padding-left: 12px;
 }
 .text {
@@ -81,7 +83,7 @@
 .part:hover { opacity: 0.8; }
 .part[data-active="true"] { opacity: 1; }
 .context { opacity: 0.42; }
-.marker { fill: none; stroke: var(--color-cream); stroke-width: 3px; pointer-events: none; }
+.marker { fill: none; stroke: var(--color-gold); stroke-width: 3px; pointer-events: none; }
 
 .leaves {
   perspective: 4200px;

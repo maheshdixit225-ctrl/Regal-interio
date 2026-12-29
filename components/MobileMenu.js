@@ -40,7 +40,7 @@ export default function MobileMenu({ links, consultation, contacts }) {
           </nav>
 
           <div className={styles.foot}>
-            <Link href={consultation.href} onClick={close} className="button button-light">
+            <Link href={consultation.href} onClick={close} className="button button-gold">
               {consultation.label}
             </Link>
             {contacts.length > 0 && (

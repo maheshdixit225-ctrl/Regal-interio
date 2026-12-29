@@ -4,3 +4,5 @@ node_modules
 !.env.example
 screenshots
 *.log
+# Private working notes; the repository is public
+BRIEF.md

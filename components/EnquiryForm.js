@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formKey } from "@/content/site";
-import { homeOptions, readEnquiry, roomOptions, stageOptions, validateEnquiry } from "@/lib/enquiry";
+import { contactLinks, formKey } from "@/content/site";
+import { homeOptions, needOptions, readEnquiry, stageOptions, validateEnquiry } from "@/lib/enquiry";
 import { FORM_SUBJECT, FORM_URL, sendEnquiry } from "@/lib/send-enquiry";
 import styles from "./EnquiryForm.module.css";
 
 const STEPS = [
-  { title: "The room", fields: ["room", "notes"] },
-  { title: "The home", fields: ["home", "stage", "city"] },
+  { title: "Your home", fields: ["home", "stage", "city"] },
+  { title: "Your needs", fields: ["needs", "notes"] },
   { title: "Your details", fields: ["name", "phone", "email"] },
 ];
 
@@ -18,31 +19,34 @@ const PROBLEMS = {
   unsure: "We could not confirm that your request reached us. Your answers are still here, so please check your connection and try again.",
 };
 
-function Field({ name, label, error, optional, textarea, ...props }) {
+function Field({ name, label, error, optional, textarea, prefix, ...props }) {
   const Tag = textarea ? "textarea" : "input";
+  const control = (
+    <Tag id={name} name={name} required={!optional} aria-invalid={error ? true : undefined} aria-describedby={error ? `${name}-error` : undefined} {...props} />
+  );
   return (
     <div className={styles.field}>
       <label htmlFor={name}>
         {label}
         {optional && <span className={styles.optional}> (optional)</span>}
       </label>
-      <Tag id={name} name={name} required={!optional} aria-invalid={error ? true : undefined} aria-describedby={error ? `${name}-error` : undefined} {...props} />
+      {prefix ? <div className={styles.prefixed}><span>{prefix}</span>{control}</div> : control}
       {error && <p id={`${name}-error`} className={styles.error}>{error}</p>}
     </div>
   );
 }
 
-function Choice({ name, legend, options, value, error, optional }) {
+function Choice({ name, legend, hint, options, chosen = [], many, error, optional }) {
   return (
     <fieldset className={styles.choice} aria-describedby={error ? `${name}-error` : undefined}>
       <legend>
         {legend}
-        {optional && <span className={styles.optional}> (optional)</span>}
+        {(hint || optional) && <span className={styles.optional}> ({hint ?? "optional"})</span>}
       </legend>
-      <div className={styles.options}>
+      <div className={many ? styles.large : styles.options}>
         {options.map((option) => (
           <label key={option}>
-            <input type="radio" name={name} value={option} required={!optional} defaultChecked={value === option} />
+            <input type={many ? "checkbox" : "radio"} name={name} value={option} defaultChecked={chosen.includes(option)} aria-invalid={error ? true : undefined} />
             <span>{option}</span>
           </label>
         ))}
@@ -52,7 +56,19 @@ function Choice({ name, legend, options, value, error, optional }) {
   );
 }
 
-export default function EnquiryForm({ long = false, room = "", links = [] }) {
+function Direct({ children }) {
+  if (!contactLinks.length) return null;
+  return (
+    <div className={styles.direct}>
+      <p>{children}</p>
+      <ul>
+        {contactLinks.map(({ kind, label, href }) => <li key={kind}><a href={href} className="text-link">{label}</a></li>)}
+      </ul>
+    </div>
+  );
+}
+
+export default function EnquiryForm({ long = false, needs = [] }) {
   const [state, setState] = useState({ status: "idle" });
   const [ready, setReady] = useState(false); // without JavaScript the browser checks and posts the form itself
   const [errors, setErrors] = useState({});
@@ -99,90 +115,99 @@ export default function EnquiryForm({ long = false, room = "", links = [] }) {
     setState({ status: "sending" });
     // People never see the botcheck box. Reported as a failure, never as a success.
     const status = data.get("botcheck") ? "failed" : await sendEnquiry(values);
-    setState({ status, name: values.name });
+    setState({ status, name: values.name, phone: values.phone });
   };
 
   if (state.status === "sent") {
     return (
       <div ref={message} tabIndex={-1} className={styles.sent} role="status">
-        <p className="display text-sub">Thank you, {state.name}.</p>
-        <p>Your request has reached us. We will call you to arrange the consultation.</p>
+        <p className="display text-section text-oxblood">Thank you, {state.name}.</p>
+        <p className="text-lead">Your request has reached us.</p>
+        <h3>What happens next</h3>
+        <ol>
+          <li>We call you on {state.phone} to fix a time for the consultation.</li>
+          <li>Keep your floor plan ready if you have one, and a few photographs of the rooms.</li>
+          <li>Talk it over at home first, so that everyone&apos;s needs are on the list.</li>
+        </ol>
+        <Direct>Is the number wrong, or is it urgent? Reach us directly.</Direct>
       </div>
     );
   }
 
-  const roomField = <Choice name="room" legend="Which room?" options={roomOptions} value={room} error={errors.room} />;
-  const city = <Field name="city" label="City" autoComplete="address-level2" error={errors.city} maxLength={80} />;
-  const name = <Field name="name" label="Name" autoComplete="name" error={errors.name} maxLength={80} />;
-  const phone = <Field name="phone" label="Phone" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} maxLength={24} />;
+  const needsField = <Choice name="needs" legend="What do you need?" hint="choose one or more" options={needOptions} chosen={needs} many error={errors.needs} />;
+  const city = <Field name="city" label="City" autoComplete="address-level2" autoCapitalize="words" error={errors.city} maxLength={80} />;
+  const name = <Field name="name" label="Name" autoComplete="name" autoCapitalize="words" error={errors.name} maxLength={80} />;
+  const phone = <Field name="phone" label="Phone" prefix="+91" type="tel" inputMode="tel" autoComplete="tel-national" error={errors.phone} maxLength={24} />;
   const submit = (
-    <button type="submit" className="button" aria-busy={pending} aria-disabled={pending || undefined} data-page-consult>
-      {pending ? "Sending" : "Book a consultation"}
-    </button>
+    <div className={styles.submit}>
+      <button type="submit" className="button" aria-busy={pending} aria-disabled={pending || undefined}>
+        {pending ? "Sending" : "Book a consultation"}
+      </button>
+      <p>We use these details to call you about your home. <Link href="/privacy">Privacy</Link></p>
+    </div>
   );
 
   return (
-    <form ref={form} action={FORM_URL} method="POST" onSubmit={onSubmit} noValidate={ready} className={styles.form}>
-      <input type="hidden" name="access_key" value={formKey} />
-      <input type="hidden" name="subject" value={FORM_SUBJECT} />
-      {PROBLEMS[state.status] && (
-        <div ref={message} tabIndex={-1} className={styles.failed} role="alert">
-          <p>{PROBLEMS[state.status]}</p>
-          {links.length > 0 && (
-            <p>
-              You can reach us directly:{" "}
-              {links.map((link, i) => (
-                <span key={link.kind}>{i > 0 && " or "}<a href={link.href}>{link.short}</a></span>
-              ))}
-              .
-            </p>
-          )}
-        </div>
-      )}
+    <>
+      <form ref={form} action={FORM_URL} method="POST" onSubmit={onSubmit} noValidate={ready} className={styles.form}>
+        <input type="hidden" name="access_key" value={formKey} />
+        <input type="hidden" name="subject" value={FORM_SUBJECT} />
+        {PROBLEMS[state.status] && (
+          <div ref={message} tabIndex={-1} className={styles.failed} role="alert">
+            <p>{PROBLEMS[state.status]}</p>
+          </div>
+        )}
 
-      {long ? (
-        <>
-          <p ref={stepTitle} tabIndex={-1} className={`display text-sub ${styles.stepTitle}`}>
-            {STEPS[step].title}
-            <span className={styles.count}>Step {step + 1} of {STEPS.length}</span>
-          </p>
-          <noscript>
-            {/* In the first layer, because an !important rule there outranks Tailwind's own reset for [hidden] */}
-            <style>{`@layer theme{[data-panel][hidden]{display:grid!important}[data-js-only]{display:none!important}}`}</style>
-          </noscript>
-          <div data-panel hidden={step !== 0} className={styles.panel}>
-            {roomField}
-            <Field name="notes" label="Anything we should know about it?" optional textarea rows={4} maxLength={1500} />
-          </div>
-          <div data-panel hidden={step !== 1} className={styles.panel}>
-            <Choice name="home" legend="What kind of home is it?" options={homeOptions} optional />
-            <Choice name="stage" legend="Where are you with it?" options={stageOptions} optional />
-            {city}
-          </div>
-          <div data-panel hidden={step !== 2} className={styles.panel}>
+        {long ? (
+          <>
+            <div className={styles.progress} data-js-only>
+              <ol aria-hidden="true">
+                {STEPS.map(({ title }, i) => <li key={title} data-state={i < step ? "done" : i === step ? "now" : undefined}>{title}</li>)}
+              </ol>
+              <h2 ref={stepTitle} tabIndex={-1} className="display text-sub">
+                {STEPS[step].title}
+                <span className={styles.count}>Step {step + 1} of {STEPS.length}</span>
+              </h2>
+            </div>
+            <noscript>
+              {/* In the first layer, because an !important rule there outranks Tailwind's own reset for [hidden] */}
+              <style>{`@layer theme{[data-panel][hidden]{display:grid!important}[data-js-only]{display:none!important}}`}</style>
+            </noscript>
+            <div data-panel hidden={step !== 0} className={styles.panel}>
+              <Choice name="home" legend="What kind of home is it?" options={homeOptions} optional />
+              <Choice name="stage" legend="Where are you with it?" options={stageOptions} optional />
+              {city}
+            </div>
+            <div data-panel hidden={step !== 1} className={styles.panel}>
+              {needsField}
+              <Field name="notes" label="Anything we should know?" optional textarea rows={4} maxLength={1500} />
+            </div>
+            <div data-panel hidden={step !== 2} className={styles.panel}>
+              {name}
+              {phone}
+              <Field name="email" label="Email" type="email" inputMode="email" optional autoComplete="email" error={errors.email} maxLength={120} />
+              {submit}
+            </div>
+            <div className={styles.steps} data-js-only>
+              {step < last && <button type="submit" className="button">Continue</button>}
+              {step > 0 && <button type="button" className="text-link" onClick={() => goTo(step - 1)}>Back</button>}
+            </div>
+          </>
+        ) : (
+          <>
+            {needsField}
             {name}
-            {phone}
-            <Field name="email" label="Email" type="email" optional autoComplete="email" error={errors.email} maxLength={120} />
+            <div className={styles.pair}>{phone}{city}</div>
             {submit}
-          </div>
-          <div className={styles.steps} data-js-only>
-            {step < last && <button type="submit" className="button">Continue</button>}
-            {step > 0 && <button type="button" className="text-link" onClick={() => goTo(step - 1)}>Back</button>}
-          </div>
-        </>
-      ) : (
-        <>
-          {roomField}
-          {name}
-          <div className={styles.pair}>{phone}{city}</div>
-          {submit}
-        </>
-      )}
+          </>
+        )}
 
-      <div className={styles.trap} aria-hidden="true">
-        <label htmlFor="botcheck">Leave this empty</label>
-        <input type="checkbox" id="botcheck" name="botcheck" tabIndex={-1} autoComplete="off" />
-      </div>
-    </form>
+        <div className={styles.trap} aria-hidden="true">
+          <label htmlFor="botcheck">Leave this empty</label>
+          <input type="checkbox" id="botcheck" name="botcheck" tabIndex={-1} autoComplete="off" />
+        </div>
+      </form>
+      <Direct>Would you sooner talk now?</Direct>
+    </>
   );
 }

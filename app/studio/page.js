@@ -26,7 +26,7 @@ export default function StudioPage() {
         <div className="grid-page gap-y-12">
           <Photo image={studio.makingImage} ratio="4 / 5" sizes="(min-width: 64rem) 32vw, 75vw" className="col-span-3 max-lg:order-2 lg:col-span-4" />
           <div className="col-span-4 lg:col-span-6 lg:col-start-6 lg:self-end">
-            <h2 id="making-title" className="display text-section mb-8 text-oxblood">{studio.makingHeading}</h2>
+            <h2 id="making-title" className="display text-section mb-8">{studio.makingHeading}</h2>
             <dl>
               {studio.making.map(({ title, text }) => (
                 <div key={title} className="border-t border-gold py-5">
@@ -39,7 +39,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="wrap bg-oxblood py-20 text-cream lg:py-36" aria-labelledby="visit-title">
+      <section className="wrap bg-gold py-20 text-oxblood-deep lg:py-36" aria-labelledby="visit-title">
         <div className="grid-page gap-y-8">
           <h2 id="visit-title" className="display col-span-4 text-[clamp(2.75rem,6vw,6rem)] leading-none lg:col-span-6">{studio.visitHeading}</h2>
           <div className="col-span-4 lg:col-span-5 lg:col-start-8">
@@ -52,7 +52,7 @@ export default function StudioPage() {
               </address>
             )}
             <p className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href={consultation.href} className="button button-light" data-page-consult>{consultation.label}</Link>
+              <Link href={consultation.href} className="button">{consultation.label}</Link>
               {contactLinks.map(({ kind, short, href }) => <a key={kind} href={href} className="text-link">{short}</a>)}
             </p>
           </div>

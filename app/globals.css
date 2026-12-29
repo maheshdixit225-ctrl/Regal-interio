@@ -54,6 +54,8 @@
   html {
     background: var(--color-cream);
     color: var(--color-walnut);
+    --focus: var(--color-gold-ink);
+    --line: var(--color-gold);
     -webkit-text-size-adjust: 100%;
     scroll-padding-block: 88px 24px; /* keep focused controls clear of the sticky header */
   }
@@ -71,13 +73,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--focus);
     outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--color-oxblood);
-    color: var(--color-cream);
+    background: var(--color-gold);
+    color: var(--color-oxblood-deep);
   }
 }
 
@@ -117,14 +119,30 @@
     opacity: 0.75;
   }
 
-  .button-light {
-    background: var(--color-cream);
-    color: var(--color-oxblood);
-  }
-  .button-light:hover,
-  .button-light:active {
-    background: var(--color-plaster);
+  /* On oxblood */
+  .button-gold {
+    background: var(--color-gold);
     color: var(--color-oxblood-deep);
+  }
+  .button-gold:hover,
+  .button-gold:active {
+    background: var(--color-cream);
+  }
+
+  .bg-oxblood,
+  .bg-oxblood-deep {
+    --focus: var(--color-gold);
+  }
+  .bg-gold {
+    --focus: var(--color-oxblood-deep);
+    --line: var(--color-oxblood-deep);
+  }
+  .bg-gold .button {
+    background: var(--color-oxblood-deep);
+  }
+  .bg-gold .button:hover,
+  .bg-gold .button:active {
+    background: var(--color-walnut);
   }
 
   /* Gold underline that redraws from the left on hover */
@@ -133,7 +151,7 @@
     align-items: center;
     min-height: 44px;
     font-weight: 500;
-    background: linear-gradient(var(--color-gold), var(--color-gold)) 0 calc(50% + 0.75em) / 100% 1px no-repeat;
+    background: linear-gradient(var(--line), var(--line)) 0 calc(50% + 0.75em) / 100% 1px no-repeat;
   }
   .text-link:active {
     color: var(--color-oxblood-deep);

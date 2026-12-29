@@ -27,16 +27,14 @@ export default function Header() {
                 {label}
               </Link>
             ))}
-            <Link href={consultation.href} className={styles.consult}>
-              {consultation.label}
-            </Link>
           </nav>
 
-          <MobileMenu
-            links={navigation}
-            consultation={consultation}
-            contacts={contactLinks}
-          />
+          <div className={styles.actions}>
+            <Link href={consultation.href} className={styles.consult} aria-label={consultation.label}>
+              Book<span className={styles.rest}>&nbsp;a consultation</span>
+            </Link>
+            <MobileMenu links={navigation} consultation={consultation} contacts={contactLinks} />
+          </div>
         </div>
       </header>
     </>

@@ -39,10 +39,11 @@ await p.locator("summary").first().focus(); await p.keyboard.press("Enter");
 ok("question opens by keyboard", await p.locator("details").first().evaluate((d) => d.open));
 
 // Short form, empty then unsendable
-await p.getByRole("button", { name: "Book a consultation" }).click();
-ok("empty form shows errors and moves focus", (await p.getByText("Please choose a room.").isVisible()) && (await p.evaluate(() => document.activeElement.name)) === "room");
+await p.locator("form").getByRole("button", { name: "Book a consultation" }).click();
+await p.waitForTimeout(200); // focus moves on the next frame
+ok("empty form shows errors and moves focus", (await p.getByText("Please choose at least one.").isVisible()) && (await p.evaluate(() => document.activeElement.name)) === "needs");
 const fillShort = async (page) => {
-  await page.getByRole("radio", { name: "Both" }).check();
+  await page.getByRole("checkbox", { name: "Kitchen" }).check(); await page.getByRole("checkbox", { name: "Wardrobe" }).check();
   await page.getByLabel("Name").fill("Test Person"); await page.getByLabel("Phone").fill("98765 43210"); await page.getByLabel("City").fill("Pune");
   await page.getByRole("button", { name: "Book a consultation" }).click();
 };
@@ -55,31 +56,34 @@ const answer = (page, status, body) => page.route("https://api.web3forms.com/**"
 for (const [status, words] of [[400, "it has not reached us"], [429, "Too many requests"], [0, "could not confirm"]]) {
   const f = await fresh(); await answer(f, status, { success: false }); await f.goto(url); await fillShort(f);
   await f.getByText(words).waitFor({ timeout: 15000 });
-  ok(`form answer ${status || "none"}: honest message, answers kept`, (await f.getByLabel("Name").inputValue()) === "Test Person" && await f.getByLabel("Both").isChecked());
+  ok(`form answer ${status || "none"}: honest message, answers kept`, (await f.getByLabel("Name").inputValue()) === "Test Person" && await f.getByRole("checkbox", { name: "Wardrobe" }).isChecked());
   await f.context().close();
 }
 
 // Long form
 const fillLong = async (page) => {
-  await page.getByRole("button", { name: "Continue" }).click();
-  ok("long form: step 1 checked", await page.getByText("Please choose a room.").isVisible());
-  await page.getByRole("radio", { name: "Wardrobe" }).check(); await page.getByLabel(/Anything we should know/).fill("Loft over the door");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByLabel("City").fill("Jaipur"); await page.keyboard.press("Enter");
-  await page.getByLabel("Name").waitFor({ state: "visible" });
+  const next = () => page.getByRole("button", { name: "Continue" }).click();
+  await next();
+  ok("long form: step 1 checked", await page.getByText("which city the home is in").isVisible());
+  await page.getByRole("radio", { name: "Villa" }).check(); await page.getByLabel("City").fill("Jaipur"); await page.keyboard.press("Enter");
+  await page.getByLabel(/Anything we should know/).waitFor({ state: "visible" });
+  await next();
+  ok("long form: step 2 checked", await page.getByText("Please choose at least one.").isVisible());
+  await page.getByRole("checkbox", { name: "Full home" }).check(); await page.getByRole("checkbox", { name: "Other rooms" }).check();
+  await page.getByLabel(/Anything we should know/).fill("Loft over the door"); await next();
   await page.getByRole("button", { name: "Back" }).click(); await page.getByRole("button", { name: "Back" }).click();
-  ok("long form: going back keeps answers", (await page.getByLabel(/Anything we should know/).inputValue()) === "Loft over the door" && await page.getByLabel("Wardrobe").isChecked());
-  await page.getByRole("button", { name: "Continue" }).click(); await page.getByRole("button", { name: "Continue" }).click();
+  ok("long form: going back keeps answers", (await page.getByLabel("City").inputValue()) === "Jaipur" && await page.getByRole("radio", { name: "Villa" }).isChecked());
+  await next(); await next();
   await page.getByLabel("Name").fill("Asha"); await page.getByLabel("Phone").fill("12");
-  await page.getByRole("button", { name: "Book a consultation" }).click();
-  ok("bad phone is caught", await page.getByText("at least 10 digits").isVisible());
-  await page.getByLabel("Phone").fill("+91 98765 43210");
-  await page.getByRole("button", { name: "Book a consultation" }).click();
+  await page.locator("form").getByRole("button", { name: "Book a consultation" }).click();
+  ok("bad phone is caught", await page.getByText("10 digits after").isVisible());
+  await page.getByLabel("Phone").fill("098765 43210");
+  await page.locator("form").getByRole("button", { name: "Book a consultation" }).click();
 };
 const m1 = await fresh(); await answer(m1, 200, { success: true }); await m1.goto(`${url}/contact`); await fillLong(m1);
 await m1.getByText("Your request has reached us").waitFor({ timeout: 15000 });
 const last = sent.at(-1);
-ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last.Room === "Wardrobe" && last.Notes === "Loft over the door" && !!last.access_key);
+ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last.Needs === "Full home, Other rooms" && last.Phone === "+91 98765 43210" && last.Home === "Villa" && last.Notes === "Loft over the door" && !!last.access_key);
 const before = sent.length;
 const trap = await fresh(); await answer(trap, 200, { success: true }); await trap.goto(url);
 await trap.locator("#botcheck").evaluate((e) => (e.checked = true)); await fillShort(trap);
@@ -106,6 +110,24 @@ await m.waitForURL("**/wardrobes"); ok("phone menu navigates and closes", !(awai
 // Without JavaScript
 const n = await fresh({ javaScriptEnabled: false }); await n.goto(`${url}/contact`);
 ok("no JavaScript: whole form visible", (await n.getByLabel("City").isVisible()) && await n.getByLabel("Name").isVisible());
+
+// Header: the button and links must never move sideways while scrolling
+for (const width of [320, 390, 768, 1024, 1199, 1200, 1280, 1440, 1920]) {
+  const h = await fresh({ viewport: { width, height: 900 } }); await h.goto(url);
+  const at = async (y) => { await h.evaluate((v) => scrollTo(0, v), y); await h.waitForTimeout(600); return h.evaluate(() => {
+    const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width, h: r.height, c: r.top + r.height / 2 }; };
+    const button = box(document.querySelector('header [class*="actions"] a')), links = [...document.querySelectorAll("header nav a")].filter((a) => a.offsetWidth).map(box), logo = box(document.querySelector("header img"));
+    return { button, links, logo };
+  }); };
+  const first = await at(0); let moved = 0, off = 0;
+  for (const y of [30, 60, 80, 400, 900, 2500, 5000, 1e6, 0]) {
+    const now = await at(y); moved = Math.max(moved, Math.abs(now.button.l - first.button.l), Math.abs(now.button.w - first.button.w), Math.abs(now.button.h - first.button.h), ...now.links.map((l, i) => Math.abs(l.l - first.links[i].l)));
+    off = Math.max(off, ...[now.logo, ...now.links].map((l) => Math.abs(l.c - now.button.c)));
+  }
+  const n = first.links.length, centre = n ? (first.links[0].l + first.links[n - 1].r) / 2 - width / 2 : 0, gap = n ? Math.min(first.links[0].l - first.logo.r, first.button.l - first.links[n - 1].r) : first.button.l - first.logo.r;
+  ok(`header at ${width}: nothing moves sideways, one centre line, no overlap`, moved < 0.5 && off < 1 && Math.abs(centre) < 1 && gap >= 12, `moved ${moved.toFixed(1)} off ${off.toFixed(1)} centre ${centre.toFixed(1)} gap ${gap.toFixed(0)}`);
+  await h.context().close();
+}
 
 // Every page: headings, links, sideways scroll, touch targets
 const links = new Set();

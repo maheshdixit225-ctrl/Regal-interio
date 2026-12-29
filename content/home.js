@@ -12,7 +12,7 @@ export const statement = {
 };
 
 export const consultationSection = {
-  heading: "Tell us about the room",
+  heading: "Tell us about your home",
   lead: "Leave your details and we will call to arrange a design consultation.",
   image: images.keralaDoor,
 };

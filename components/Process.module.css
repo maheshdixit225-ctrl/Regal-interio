@@ -1,7 +1,5 @@
 .section {
   padding-block: 56px 96px;
-  background: var(--color-oxblood);
-  color: var(--color-cream);
 }
 .sticky {
   display: none;
@@ -25,7 +23,7 @@
   margin-left: auto;
 }
 .number {
-  color: var(--color-gold);
+  color: var(--color-gold-ink);
   padding-right: 0.3em;
 }
 .note {

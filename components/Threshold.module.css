@@ -9,6 +9,10 @@
   overflow: hidden;
   background: var(--color-oxblood-deep);
   color: var(--color-cream);
+  --focus: var(--color-gold);
+}
+.hero h1 {
+  color: var(--color-gold);
 }
 
 .copy {
@@ -91,7 +95,7 @@
   position: absolute;
   inset: calc(var(--case) * -1) calc(var(--case) * -1) 0;
   background: color-mix(in srgb, var(--color-oxblood) 55%, var(--color-oxblood-deep));
-  border: solid color-mix(in srgb, var(--color-oxblood) 82%, var(--color-plaster));
+  border: solid var(--color-gold);
   border-width: 1px 1px 0;
 }
 .frame::before {
@@ -99,14 +103,15 @@
   position: absolute;
   inset: auto -8px 100%;
   height: calc(var(--case) * 0.55);
-  background: color-mix(in srgb, var(--color-oxblood) 75%, var(--color-oxblood-deep));
-  border-top: 1px solid color-mix(in srgb, var(--color-oxblood) 72%, var(--color-plaster));
+  background: var(--color-gold);
 }
 .frame::after {
   content: "";
   position: absolute;
   inset: calc(var(--case) - 4px) calc(var(--case) - 4px) 0;
   background: var(--color-oxblood-deep);
+  border: 1px solid var(--color-gold);
+  border-bottom: 0;
 }
 
 .opening {
@@ -197,7 +202,7 @@
   position: absolute;
   left: calc(var(--m) * 0.36);
   top: 50%;
-  width: max(3px, calc(var(--m) * 0.2));
+  width: max(4px, calc(var(--m) * 0.26));
   height: 13%;
   background: var(--color-gold);
   border-right: 1px solid var(--color-gold-ink);

@@ -21,14 +21,14 @@
 .lines {
   fill: none;
   stroke: var(--color-gold);
-  stroke-width: 1.25px;
+  stroke-width: 1.5px;
 }
 .dims {
-  stroke: var(--color-cream);
+  stroke: var(--color-walnut);
   stroke-width: 1px;
 }
 .label {
-  fill: var(--color-cream);
+  fill: var(--color-walnut);
   stroke: none;
   font-family: var(--font-text);
   font-size: 176px;
@@ -74,6 +74,13 @@
 }
 .stage:is([data-step="2"], [data-step="3"], [data-step="4"]) .veneer {
   clip-path: inset(8.4% 2.3% 0 35.1%);
+}
+/* Over the veneer the inner dimensions turn light */
+.stage[data-step="2"] .design.dims {
+  stroke: var(--color-cream);
+}
+.stage[data-step="2"] .design.dims .label {
+  fill: var(--color-cream);
 }
 .stage:is([data-step="3"], [data-step="4"]) .made {
   opacity: 1;

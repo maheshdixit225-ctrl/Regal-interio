@@ -2,10 +2,6 @@
 .panel {
   display: grid;
   gap: 28px;
-  justify-items: start;
-}
-.panel {
-  width: 100%;
 }
 .panel[hidden] {
   display: none;
@@ -13,12 +9,11 @@
 
 .field {
   display: grid;
-  gap: 6px;
-  width: 100%;
+  gap: 8px;
 }
 .field label,
 .choice legend {
-  font-weight: 500;
+  font-weight: 700;
 }
 .optional {
   font-weight: 400;
@@ -27,21 +22,41 @@
 .field input,
 .field textarea {
   width: 100%;
-  min-height: 52px;
-  padding: 12px 14px;
+  min-height: 56px;
+  padding: 12px 16px;
   background: var(--color-cream);
-  border: 1px solid var(--color-gold-ink);
+  border: 1px solid var(--color-walnut);
   border-radius: var(--radius-control);
   color: var(--color-walnut);
 }
 .field textarea {
   resize: vertical;
 }
-.field :is(input, textarea):hover {
-  border-color: var(--color-walnut);
+.field :is(input, textarea):focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 0;
 }
 .field [aria-invalid] {
   border: 2px solid var(--color-oxblood);
+}
+
+/* The country code sits inside the same border as the number */
+.prefixed {
+  display: flex;
+}
+.prefixed span {
+  display: flex;
+  align-items: center;
+  padding-inline: 14px;
+  border: 1px solid var(--color-walnut);
+  border-right: 0;
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+  background: var(--color-plaster);
+  font-weight: 500;
+}
+.prefixed input {
+  min-width: 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
 }
 
 .error {
@@ -50,103 +65,163 @@
   font-size: var(--text-small);
 }
 
-.choice {
-  width: 100%;
+.choice .error {
+  margin-top: 8px;
 }
-.options {
+.options,
+.large {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
-.options label {
+.large {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.choice label {
   position: relative;
   cursor: pointer;
 }
-.options input {
+.choice input {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
 }
-.options span {
+.choice label span {
   display: flex;
   align-items: center;
   min-height: 48px;
   padding: 8px 18px;
-  background: var(--color-cream);
-  border: 1px solid var(--color-gold-ink);
+  border: 1px solid var(--color-walnut);
   border-radius: var(--radius-control);
 }
-.options input:hover + span {
-  border-color: var(--color-walnut);
+.large label span {
+  min-height: 68px;
+  font-size: var(--text-lead);
+  line-height: 1.2;
 }
-.options input:checked + span {
-  background: var(--color-oxblood);
-  border-color: var(--color-oxblood);
-  color: var(--color-cream);
+.choice input:hover + span {
+  background: color-mix(in srgb, var(--color-cream) 60%, var(--color-plaster));
 }
-.options input:focus-visible + span {
-  outline: 2px solid var(--color-oxblood);
+.choice input:checked + span {
+  background: var(--color-gold);
+  border-color: var(--color-oxblood-deep);
+  box-shadow: inset 0 0 0 1px var(--color-oxblood-deep); /* a second line, so the choice does not rely on colour */
+  color: var(--color-oxblood-deep);
+  font-weight: 700;
+}
+.choice input:focus-visible + span {
+  outline: 3px solid var(--color-gold);
   outline-offset: 3px;
-}
-.field :focus-visible {
-  outline: 2px solid var(--color-oxblood);
-  outline-offset: 2px;
 }
 
 .pair {
   display: grid;
   gap: 28px 20px;
-  width: 100%;
 }
 @media (min-width: 40rem) {
   .pair {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }
 
-.stepTitle {
+.submit {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.submit p {
+  font-size: var(--text-small);
+}
+.submit a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Three lengths of one rule: gold as far as you have come */
+.progress ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.progress li {
+  padding-top: 10px;
+  border-top: 4px solid var(--color-plaster);
+  font-size: var(--text-small);
+  line-height: 1.25;
+}
+.progress li[data-state] {
+  border-color: var(--color-gold);
+}
+.progress li[data-state="now"] {
+  font-weight: 700;
+}
+.progress h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  width: 100%;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-gold);
-  color: var(--color-oxblood);
   outline: none;
 }
 .count {
   font-family: var(--font-text);
   font-size: var(--text-small);
-  color: var(--color-walnut);
 }
 .steps {
   display: flex;
   align-items: center;
   gap: 28px;
 }
+.steps button {
+  cursor: pointer;
+}
+
+.direct {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-gold);
+}
+.direct p {
+  font-weight: 700;
+}
+.direct ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+}
 
 .failed,
 .sent {
-  width: 100%;
   outline: none;
 }
 .failed {
   padding: 18px 20px;
   border: 2px solid var(--color-oxblood);
-  background: var(--color-cream);
-}
-.failed a {
-  color: var(--color-oxblood);
-  text-decoration: underline;
 }
 .sent {
   display: grid;
-  gap: 12px;
-  padding-block: 32px;
-  border-block: 1px solid var(--color-gold);
+  gap: 14px;
+}
+.sent h3 {
+  margin-top: 14px;
+  font-weight: 700;
+}
+.sent > ol {
+  border-top: 1px solid var(--color-gold);
+}
+.sent > ol > li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-gold);
+}
+.sent .direct {
+  margin-top: 14px;
+  border: 0;
+  padding: 0;
 }
 
 .trap {

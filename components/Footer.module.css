@@ -2,6 +2,8 @@
   padding: 64px var(--margin) 20px;
   background: var(--color-oxblood-deep);
   color: var(--color-cream);
+  --focus: var(--color-gold);
+  border-top: 8px solid var(--color-gold);
 }
 .main {
   display: grid;
@@ -29,6 +31,7 @@
 }
 .column h2 {
   margin-bottom: 6px;
+  color: var(--color-gold);
   font-weight: 700;
 }
 .footer a {
