@@ -17,7 +17,11 @@ const { slides } = hero;
 export default function Hero() {
   const [current, setCurrent] = useState(0);
   const [all, setAll] = useState(false); // the other pictures wait until the first one has had the network to itself
-  const auto = useAutoplay(() => setCurrent((n) => (n + 1) % slides.length), 5000, { hoverPauses: false });
+  const auto = useAutoplay(() => {
+    const next = (current + 1) % slides.length;
+    const picture = auto.ref.current.querySelectorAll("img")[next];
+    if (picture?.complete && picture.naturalWidth) setCurrent(next); // on a slow connection, wait for the picture
+  }, 3500, { steady: true });
   const go = (n) => {
     setAll(true);
     auto.restart(); // the chosen picture gets its full time, then the banner carries on

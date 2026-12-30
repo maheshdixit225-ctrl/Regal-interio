@@ -135,12 +135,15 @@ await w.waitForTimeout(1300); await w.screenshot({ path: "screenshots/wardrobe-c
 await p.goto(url); await p.mouse.move(900, 400);
 const shown = () => p.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent();
 const pictures = p.getByRole("group", { name: "Pictures" });
-const start = await shown(); await p.waitForTimeout(7000);
+const start = await shown(); await p.waitForTimeout(5000);
 ok("banner changes by itself with the pointer on it", (await shown()) !== start);
-await pictures.getByRole("button", { name: "Bedrooms" }).click(); await p.waitForTimeout(3500); const held = await shown(); await p.waitForTimeout(3000);
+await pictures.getByRole("button", { name: "Bedrooms" }).click(); await p.waitForTimeout(2500); const held = await shown(); await p.waitForTimeout(2500);
 ok("banner holds a chosen picture, then carries on", held === "Bedrooms" && (await shown()) !== "Bedrooms");
 await pictures.getByRole("button", { name: "Pause the pictures" }).click(); const paused = await shown(); await p.waitForTimeout(6500);
 ok("banner stops when paused", (await shown()) === paused && await p.getByRole("button", { name: "Play the pictures" }).isVisible());
+const behind = await fresh({ popup: true }); await behind.goto(url); await behind.locator("dialog[open]").waitFor();
+const first = await behind.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent(); await behind.waitForTimeout(5000);
+ok("banner keeps changing behind the pop-up", (await behind.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent()) !== first && await behind.locator("dialog[open]").isVisible());
 const row = p.getByRole("list", { name: "Wardrobes, five ways" });
 await p.getByRole("button", { name: "Next: Wardrobes" }).click(); await p.waitForTimeout(1200);
 ok("gallery moves by its arrow", (await row.evaluate((e) => e.scrollLeft)) > 100);
