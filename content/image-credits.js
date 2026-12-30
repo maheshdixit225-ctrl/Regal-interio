@@ -7,6 +7,7 @@ const commons = (file) => `https://commons.wikimedia.org/wiki/File:${encodeURICo
 const graded = "Cropped and colour graded";
 
 export const imageCredits = [
+  { files: ["client-living-room", "client-kitchen-olive", "client-kitchen-charcoal", "client-wardrobe-smoked-glass", "client-wardrobe-end-shelves", "client-wardrobe-full-height", "client-wardrobe-gloss"], title: "Pictures of a living room, two kitchens and four wardrobes", creator: "Supplied by Regal Interio", source: null, license: "Used as design ideas", licenseUrl: null, changes: "Cropped, with brand marks on objects covered" },
   { files: ["bedroom-walnut", "wardrobe-sliding", "wardrobe-hinged", "wardrobe-glass", "wardrobe-walk-in", "wardrobe-dresser", "wardrobe-walk-in-wide", "foyer-walnut", "pooja-jaali", "children-room"], title: "3D views of a bedroom, wardrobes, a foyer, a pooja unit and a children's room", creator: "Drawn for this website, with materials and props from Poly Haven (CC0)", source: null, license: "Regal Interio", licenseUrl: null, changes: "These are computer drawings, not photographs" },
   { files: ["kitchen-sage-island"], title: "A quartz worktop by Gemini Worktops", creator: "Oblackburn23", source: commons("A quartz worktop by Gemini Worktops.jpg"), ...SA4, changes: graded },
   { files: ["kitchen-white-marble"], title: "Countertop in a white kitchen", creator: "Rickson93", source: commons("Countertop in a white kitchen.jpg"), ...SA4, changes: graded },

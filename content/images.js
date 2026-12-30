@@ -1,4 +1,4 @@
-// Every picture on the site: licensed stock photographs and 3D views drawn for this website
+// Every picture on the site: pictures sent by the client (client-*), licensed stock photographs and 3D views drawn for this website
 // (scripts/render-rooms.py), until photographs of real Regal Interio homes arrive.
 // They show ideas, not finished work by the studio; /image-credits and the footer say so.
 const stock = (file, width, height, alt) => ({ src: `/images/${file}.jpg`, width, height, alt });
@@ -6,6 +6,14 @@ const view = stock;
 const swatch = (file, width, height, alt) => ({ src: `/images/${file}.jpg`, width, height, alt });
 
 export const images = {
+  // Sent by the client
+  kitchenOlive: stock("client-kitchen-olive", 736, 1308, "An olive green kitchen with brass handles, a lit glass corner cabinet and dark wood counters"),
+  kitchenCharcoal: stock("client-kitchen-charcoal", 735, 720, "A charcoal kitchen with panelled doors, lit glass cabinets, a stone-topped island and a long glass lamp"),
+  wardrobeSmoked: stock("client-wardrobe-smoked-glass", 736, 1104, "A black-framed wardrobe with smoked glass doors, lit rails and walnut drawers beside a bed"),
+  wardrobeEndShelves: stock("client-wardrobe-end-shelves", 736, 589, "A cream wardrobe with lit glass sections in the middle and curved open shelves at the end"),
+  wardrobeFullHeight: stock("client-wardrobe-full-height", 705, 893, "A pale wardrobe up to the ceiling with long black handles, a lit glass section and dark drawers"),
+  wardrobeGloss: stock("client-wardrobe-gloss", 734, 1300, "A glossy cream and black wardrobe with a lit glass section and a rounded display unit"),
+  livingGold: stock("client-living-room", 736, 920, "A cream and gold living room with two sofas, a marble TV wall and a lit layered ceiling"),
   // Kitchens
   kitchenSage: stock("kitchen-sage-island", 2600, 1623, "A sage green kitchen with a long white island, wooden stools and glass globe lamps"),
   kitchenWhite: stock("kitchen-white-marble", 2200, 1467, "A white kitchen with a marble wall, a stone-clad island and a herringbone wood floor"),

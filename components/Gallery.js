@@ -15,8 +15,8 @@ export default function Gallery({ id, heading, lead, items, link, ground = "", a
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     row.scrollTo({ left, behavior: calm ? "auto" : "smooth" });
   };
-  const auto = useAutoplay(() => move(1), 4000);
-  const press = (way) => { auto.stop(); move(way); };
+  const auto = useAutoplay(() => move(1), 3500, { steady: true });
+  const press = (way) => { auto.restart(); move(way); };
 
   return (
     <section ref={auto.ref} className={`${styles.section} ${ground}`} aria-labelledby={id}>
@@ -33,7 +33,7 @@ export default function Gallery({ id, heading, lead, items, link, ground = "", a
           <button type="button" onClick={() => press(1)} aria-label={`Next: ${heading}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
       </div>
-      <ul className={styles.row} tabIndex={0} aria-label={heading} onPointerDown={auto.stop}>
+      <ul className={styles.row} tabIndex={0} aria-label={heading} onPointerDown={auto.restart}>
         {items.map(({ name, text, note, image, position }) => (
           <li key={name}>
             <div className={styles.picture}>

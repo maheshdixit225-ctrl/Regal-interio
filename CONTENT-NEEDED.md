@@ -10,6 +10,8 @@ Each is `TODO(client)` now and stays off the page until filled in.
 - Social profiles (`social` list)
 
 ## Pictures
+**Please confirm you may use the seven pictures you sent on 30 December 2026** (two kitchens, four wardrobes, one living room): who made them, and that they allow use on this website. They are also small (about 736 px wide); please send larger originals if you have them. The living room picture marked "Built Form Studio" was not used because it belongs to that studio. Send their written permission or a different picture.
+
 The website now uses licensed photographs and our own 3D views, all listed on /image-credits. Real photographs of your finished kitchens and wardrobes would be better than any of them. Landscape, at least 2400 px wide, in daylight.
 
 ## Settings: see `.env.example`

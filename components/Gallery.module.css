@@ -58,7 +58,7 @@
 }
 .picture {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5; /* most of the pictures are upright */
   overflow: hidden;
   background: var(--color-plaster);
 }

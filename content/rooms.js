@@ -16,7 +16,7 @@ export const rooms = [
     avoid: "Shoe units deeper than the passage can spare. Keep 3 ft (900 mm) clear to walk.",
   },
   {
-    slug: "living-room", name: "Living room", short: "Living room", image: images.livingGarden, position: "70% 60%", plan: [180, 280, 400, 520],
+    slug: "living-room", name: "Living room", short: "Living room", image: images.livingGold, position: "50% 75%", plan: [180, 280, 400, 520],
     sentence: "Seating first, television second, and a clear path from the door to the balcony.",
     points: [
       ["Seating", "Leave 16 to 18 in (400 to 450 mm) between sofa and table, and 3 ft (900 mm) for the main path."],

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Moves something on every `delay` milliseconds, but only while it is on screen, not under keyboard
-// focus or the pointer, and not behind the pop-up form. `steady` things, such as the front banner,
+// focus or the pointer, and not behind the pop-up form. `steady` things, such as the front banner and the picture rows,
 // carry on under the pointer and behind the form. Never starts by itself for people who ask for less motion.
 export function useAutoplay(next, delay, { steady = false } = {}) {
   const ref = useRef(null);

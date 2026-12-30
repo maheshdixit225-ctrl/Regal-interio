@@ -26,7 +26,7 @@ export default function KitchensPage() {
         </div>
       </section>
 
-      <Gallery id="looks-title" {...kitchenGallery} items={[...kitchenGallery.items.slice(1), kitchenGallery.items[0]]} ground="bg-plaster" />
+      <Gallery id="looks-title" {...kitchenGallery} ground="bg-plaster" />
 
       <section className="wrap py-12 lg:py-18" aria-labelledby="layouts-title">
         <div className="grid-page gap-y-4 pb-10 lg:pb-16">

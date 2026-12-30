@@ -145,6 +145,10 @@ const behind = await fresh({ popup: true }); await behind.goto(url); await behin
 const first = await behind.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent(); await behind.waitForTimeout(5000);
 ok("banner keeps changing behind the pop-up", (await behind.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent()) !== first && await behind.locator("dialog[open]").isVisible());
 const row = p.getByRole("list", { name: "Wardrobes, five ways" });
+await row.evaluate((e) => scrollTo(0, scrollY + e.getBoundingClientRect().top - 120)); await row.hover();
+const spot = await row.evaluate((e) => e.scrollLeft); await p.waitForTimeout(5500);
+ok("gallery moves by itself with the pointer on it", (await row.evaluate((e) => e.scrollLeft)) > spot + 100);
+await row.evaluate((e) => e.scrollTo({ left: 0, behavior: "instant" }));
 await p.getByRole("button", { name: "Next: Wardrobes" }).click(); await p.waitForTimeout(1200);
 ok("gallery moves by its arrow", (await row.evaluate((e) => e.scrollLeft)) > 100);
 for (const [width, height] of [[320, 568], [360, 560], [375, 553], [390, 664], [768, 1024], [1024, 600], [1366, 600], [1440, 900]]) {
