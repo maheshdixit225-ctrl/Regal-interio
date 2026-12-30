@@ -65,7 +65,7 @@ export default function FloorPlan() {
       <div id="room-detail" className={styles.detail} aria-live="polite">
         {rooms.map((room) => (
           <div key={room.slug} hidden={room.slug !== active} className={styles.one}>
-            <Photo image={room.image} ratio="4 / 3" sizes="(min-width: 64rem) 36vw, 100vw" />
+            <Photo image={room.image} ratio="4 / 3" position={room.position} sizes="(min-width: 64rem) 36vw, 100vw" />
             <h3 className="display text-sub mt-5">{room.name}</h3>
             <p className="mt-1">{room.sentence}</p>
             <ul>{room.points.slice(0, 2).map(([term, text]) => <li key={term}><strong>{term}.</strong> {text}</li>)}</ul>

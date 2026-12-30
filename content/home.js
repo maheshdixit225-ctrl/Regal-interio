@@ -30,7 +30,7 @@ export const wardrobeGallery = {
     { name: "With open end shelves", image: images.wardrobeEndShelves, position: "35% 50%", text: "Closed doors for most things, lit shelves for the few you want seen." },
     { name: "Hinged, to the ceiling", image: images.wardrobeFullHeight, text: "Everything in view at once, with a loft for suitcases.", note: "24 in (600 mm) deep, 3 ft (900 mm) clear in front" },
     { name: "Gloss, with a display unit", image: images.wardrobeGloss, position: "50% 30%", text: "Shining doors that throw light back into the room." },
-    { name: "Walk-in", image: images.wardrobeWalkIn, text: "A room of its own, with an island for folding and jewellery.", note: "From 6 ft by 6 ft (1800 by 1800 mm), larger with an island" },
+    { name: "Walk-in", image: images.walkInIsland, position: "42% 50%", text: "A room of its own, with an island for folding and jewellery.", note: "From 6 ft by 6 ft (1800 by 1800 mm), larger with an island" },
   ],
 };
 

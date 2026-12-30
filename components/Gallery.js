@@ -15,7 +15,7 @@ export default function Gallery({ id, heading, lead, items, link, ground = "", a
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     row.scrollTo({ left, behavior: calm ? "auto" : "smooth" });
   };
-  const auto = useAutoplay(() => move(1), 3500, { steady: true });
+  const auto = useAutoplay(() => move(1), 3000, { steady: true });
   const press = (way) => { auto.restart(); move(way); };
 
   return (

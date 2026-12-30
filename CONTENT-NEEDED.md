@@ -10,7 +10,7 @@ Each is `TODO(client)` now and stays off the page until filled in.
 - Social profiles (`social` list)
 
 ## Pictures
-**Please confirm you may use the seven pictures you sent on 30 December 2026** (two kitchens, four wardrobes, one living room): who made them, and that they allow use on this website. They are also small (about 736 px wide); please send larger originals if you have them. The living room picture marked "Built Form Studio" was not used because it belongs to that studio. Send their written permission or a different picture.
+**Please confirm you may use the nineteen pictures you sent on 30 December 2026** (two kitchens, four wardrobes, two walk-in wardrobes, one living room, two bedrooms, two entrance foyers, two dining rooms, two children's rooms, one study, one vanity): who made them, and that they allow use on this website. The study matters most, because it looks like a photograph of a real home finished by another designer. They are also small (513 to 1080 px wide); please send larger originals if you have them. The living room picture marked "Built Form Studio" was not used because it belongs to that studio, and neither were the walk-in and vanity pictures marked "Regalo Kitchens". Send written permission from those companies or different pictures.
 
 The website now uses licensed photographs and our own 3D views, all listed on /image-credits. Real photographs of your finished kitchens and wardrobes would be better than any of them. Landscape, at least 2400 px wide, in daylight.
 

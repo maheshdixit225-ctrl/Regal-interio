@@ -2,10 +2,11 @@ import { images } from "./images";
 
 // Every room of the home, in one place. It feeds the floor plan, /home-interiors and the forms' wording.
 // Add or remove a room here; `plan` is its place on the drawing (x, y, width, height on a 1200 x 800 plan)
+// `second` is another picture, shown beside the first on /home-interiors,
 // and `label` moves its name down from the top, clear of the furniture.
 export const rooms = [
   {
-    slug: "foyer", name: "Entrance foyer", short: "Foyer", image: images.foyerWalnut, plan: [0, 280, 180, 240], label: 10,
+    slug: "foyer", name: "Entrance foyer", short: "Foyer", image: images.foyerCream, position: "100% 60%", second: { image: images.foyerDoor, position: "100% 45%" }, plan: [0, 280, 180, 240], label: 10,
     sentence: "A place to sit, shed your shoes and put down the keys, before the house begins.",
     points: [
       ["Shoe storage", "A cabinet 14 in (350 mm) deep holds two rows. Ventilated shutters keep it fresh."],
@@ -27,7 +28,7 @@ export const rooms = [
     avoid: "A false ceiling chosen before the furniture. The lights then fall in the wrong places.",
   },
   {
-    slug: "dining", name: "Dining", short: "Dining", image: images.diningTeal, position: "60% 85%", plan: [290, 0, 290, 280],
+    slug: "dining", name: "Dining", short: "Dining", image: images.diningGlobeLamp, position: "50% 65%", second: { image: images.diningSquareLamp, position: "50% 70%" }, plan: [290, 0, 290, 280],
     sentence: "Enough elbow room for everyone, and crockery within reach of the table.",
     points: [
       ["Table size", "Allow 2 ft (600 mm) of edge for each person. Six people need about 6 ft by 3 ft (1800 by 900 mm)."],
@@ -60,7 +61,7 @@ export const rooms = [
     avoid: "Fixing a curtain, veneer panel or low shelf directly above the diya.",
   },
   {
-    slug: "bedrooms", name: "Bedrooms", short: "Bedroom", image: images.bedroomWalnut, plan: [830, 370, 370, 430],
+    slug: "bedrooms", name: "Bedrooms", short: "Bedroom", image: images.bedroomTaupe, position: "45% 65%", second: { image: images.bedroomGreen, position: "45% 50%" }, plan: [830, 370, 370, 430],
     sentence: "A bed you can walk around, a switch you can reach, and quiet.",
     points: [
       ["Bed", "A king size bed is about 6 ft by 6 ft 6 in (1830 by 1980 mm). Keep 2 ft 6 in (750 mm) on each side."],
@@ -71,7 +72,7 @@ export const rooms = [
     avoid: "Wardrobe shutters that hit the bed. Below 3 ft (900 mm) of space, choose sliding doors.",
   },
   {
-    slug: "wardrobes", name: "Wardrobes", short: "Wardrobe", image: images.wardrobeWalkIn, plan: [1000, 0, 200, 280], main: true, href: "/wardrobes",
+    slug: "wardrobes", name: "Wardrobes", short: "Wardrobe", image: images.walkInIsland, position: "42% 50%", second: { image: images.walkInMirror, position: "85% 50%" }, plan: [1000, 0, 200, 280], main: true, href: "/wardrobes",
     sentence: "Our other speciality: sliding, hinged or walk-in, planned from the inside out.",
     points: [
       ["Types", "Sliding, hinged and walk-in."],
@@ -82,7 +83,7 @@ export const rooms = [
     avoid: "Leaving a gap above the wardrobe. It collects dust, and a loft would use it.",
   },
   {
-    slug: "childrens-room", name: "Children's room", short: "Children", image: images.childrenRoom, plan: [580, 0, 280, 280],
+    slug: "childrens-room", name: "Children's room", short: "Children", image: images.childrenBalloons, position: "50% 85%", second: { image: images.childrenTwin, position: "50% 60%" }, plan: [580, 0, 280, 280],
     sentence: "Built for the child you have now, and easy to change in five years.",
     points: [
       ["Beds", "A bunk bed needs a ceiling of about 9 ft (2740 mm), so that the child on top can sit up."],
@@ -93,7 +94,7 @@ export const rooms = [
     avoid: "Theme furniture. A cartoon bed is loved for two years and lived with for ten.",
   },
   {
-    slug: "study", name: "Study", short: "Study", image: images.studyTeal, position: "85% 50%", plan: [580, 370, 250, 430], label: 270,
+    slug: "study", name: "Study", short: "Study", image: images.studyGreen, position: "50% 65%", plan: [580, 370, 250, 430], label: 270,
     sentence: "A proper table, good light, and a door or a corner you can close.",
     points: [
       ["Table", "2 ft 6 in (750 mm) high and at least 24 in (600 mm) deep, so the screen is an arm's length away."],
@@ -104,7 +105,7 @@ export const rooms = [
     avoid: "Facing the camera towards a wardrobe or a bed. Plan the wall behind you as well.",
   },
   {
-    slug: "bathrooms", name: "Bathrooms and vanities", short: "Bath", image: images.bathTwin, position: "0% 50%", plan: [860, 0, 140, 280],
+    slug: "bathrooms", name: "Bathrooms and vanities", short: "Bath", image: images.vanityStone, position: "50% 45%", plan: [860, 0, 140, 280],
     sentence: "Dry storage in the wettest room of the house.",
     points: [
       ["Vanity", "Hung off the floor, so it can be mopped below. The counter is 32 to 34 in (810 to 860 mm) high."],

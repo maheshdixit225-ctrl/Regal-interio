@@ -21,7 +21,7 @@ export default function Hero() {
     const next = (current + 1) % slides.length;
     const picture = auto.ref.current.querySelectorAll("img")[next];
     if (picture?.complete && picture.naturalWidth) setCurrent(next); // on a slow connection, wait for the picture
-  }, 3500, { steady: true });
+  }, 3000, { steady: true });
   const go = (n) => {
     setAll(true);
     auto.restart(); // the chosen picture gets its full time, then the banner carries on

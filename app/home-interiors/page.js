@@ -33,7 +33,11 @@ export default function HomeInteriorsPage() {
       <div className="wrap grid gap-x-6 gap-y-12 py-12 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-16 lg:py-18">
         {rooms.map((room) => (
           <section key={room.slug} id={room.slug} aria-labelledby={`${room.slug}-title`}>
-            <Photo image={room.image} ratio="4 / 3" position={room.position} sizes="(min-width: 64rem) 46vw, 100vw" />
+            {room.second ? (
+              <div className="grid grid-cols-2 gap-2">
+                {[room, room.second].map(({ image, position }) => <Photo key={image.src} image={image} ratio="2 / 3" position={position} sizes="(min-width: 64rem) 23vw, 50vw" />)}
+              </div>
+            ) : <Photo image={room.image} ratio="4 / 3" position={room.position} sizes="(min-width: 64rem) 46vw, 100vw" />}
             <h2 id={`${room.slug}-title`} className="display text-sub mt-4">{room.name}</h2>
             <p className="mt-1">{room.sentence}</p>
             {room.href
