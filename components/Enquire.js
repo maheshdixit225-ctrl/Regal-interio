@@ -55,7 +55,7 @@ export default function Enquire() {
               </button>
               <h2 id="enquire-title" className="display text-sub text-oxblood">Tell us about your home</h2>
               <p className={styles.lead}>Leave your number and we will call you to arrange a consultation.</p>
-              <EnquiryForm direct={false} />
+              <EnquiryForm direct={false} compact />
             </div>
           </div>
         )}

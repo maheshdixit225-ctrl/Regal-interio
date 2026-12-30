@@ -141,9 +141,18 @@ ok("banner stays on a chosen picture", (await shown()) === "Bedrooms" && await p
 const row = p.getByRole("list", { name: "Wardrobes, five ways" });
 await p.getByRole("button", { name: "Next: Wardrobes" }).click(); await p.waitForTimeout(1200);
 ok("gallery moves by its arrow", (await row.evaluate((e) => e.scrollLeft)) > 100);
-const small = await fresh({ popup: true, viewport: { width: 1366, height: 600 } }); await small.goto(url); await small.getByRole("dialog").waitFor({ timeout: 6000 }); await small.waitForTimeout(600);
-ok("pop-up fits a small laptop without scrolling", await small.getByRole("dialog").evaluate((e) => e.scrollHeight <= e.clientHeight + 1), JSON.stringify(await small.getByRole("dialog").evaluate((e) => [e.scrollHeight, e.clientHeight])));
-await small.screenshot({ path: "screenshots/popup-1366.png" });
+for (const [width, height] of [[320, 568], [360, 560], [375, 553], [390, 664], [768, 1024], [1024, 600], [1366, 600], [1440, 900]]) {
+  const small = await fresh({ popup: true, viewport: { width, height } }); await answer(small, 400, { success: false }); await small.goto(url);
+  const box = small.getByRole("dialog"); await box.waitFor({ timeout: 6000 }); await small.waitForTimeout(600);
+  const over = () => box.evaluate((e) => Math.max(e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth));
+  const book = box.getByRole("button", { name: "Book a consultation" });
+  await small.screenshot({ path: `screenshots/popup-${width}x${height}.png` });
+  const plain = await over(); await book.click(); await small.waitForTimeout(200);
+  await small.screenshot({ path: `screenshots/popup-${width}x${height}-errors.png` });
+  const errors = await over(); await fillShort(box); await box.getByText("it has not reached us").waitFor(); const refused = await over();
+  ok(`pop-up fits ${width} by ${height} without scrolling: empty, with errors, not sent`, Math.max(plain, errors, refused) <= 1, [plain, errors, refused].join());
+  await small.context().close();
+}
 
 // Phone menu
 const m = await fresh({ viewport: { width: 390, height: 844 } }); await m.goto(url);

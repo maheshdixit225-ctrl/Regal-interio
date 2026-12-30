@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { contactLinks, formKey } from "@/content/site";
-import { homeOptions, needOptions, readEnquiry, stageOptions, validateEnquiry } from "@/lib/enquiry";
+import { homeOptions, needOptions, readEnquiry, shortenErrors, stageOptions, validateEnquiry } from "@/lib/enquiry";
 import { FORM_SUBJECT, FORM_URL, sendEnquiry } from "@/lib/send-enquiry";
 import styles from "./EnquiryForm.module.css";
 
@@ -73,7 +73,7 @@ function Direct({ children }) {
   );
 }
 
-export default function EnquiryForm({ long = false, needs = [], direct = true }) {
+export default function EnquiryForm({ long = false, needs = [], direct = true, compact = false }) {
   const formId = useId();
   const [state, setState] = useState({ status: "idle" });
   const [ready, setReady] = useState(false); // without JavaScript the browser checks and posts the form itself
@@ -108,7 +108,8 @@ export default function EnquiryForm({ long = false, needs = [], direct = true })
     if (pending) return;
     const data = new FormData(form.current);
     const values = readEnquiry(data);
-    const found = validateEnquiry(values);
+    const problems = validateEnquiry(values);
+    const found = compact ? shortenErrors(problems, values) : problems;
 
     if (long && step < last) {
       const here = Object.fromEntries(Object.entries(found).filter(([key]) => STEPS[step].fields.includes(key)));
@@ -157,7 +158,7 @@ export default function EnquiryForm({ long = false, needs = [], direct = true })
 
   return (
     <FormId value={formId}>
-      <form ref={form} action={FORM_URL} method="POST" onSubmit={onSubmit} noValidate={ready} className={styles.form}>
+      <form ref={form} action={FORM_URL} method="POST" onSubmit={onSubmit} noValidate={ready} className={compact ? `${styles.form} ${styles.compact}` : styles.form}>
         <input type="hidden" name="access_key" value={formKey} />
         <input type="hidden" name="subject" value={FORM_SUBJECT} />
         {PROBLEMS[state.status] && (
