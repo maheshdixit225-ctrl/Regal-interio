@@ -17,10 +17,10 @@ const { slides } = hero;
 export default function Hero() {
   const [current, setCurrent] = useState(0);
   const [all, setAll] = useState(false); // the other pictures wait until the first one has had the network to itself
-  const auto = useAutoplay(() => setCurrent((n) => (n + 1) % slides.length), 5000);
+  const auto = useAutoplay(() => setCurrent((n) => (n + 1) % slides.length), 5000, { hoverPauses: false });
   const go = (n) => {
     setAll(true);
-    auto.stop();
+    auto.restart(); // the chosen picture gets its full time, then the banner carries on
     setCurrent((n + slides.length) % slides.length);
   };
 

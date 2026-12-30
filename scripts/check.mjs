@@ -131,13 +131,16 @@ await w.screenshot({ path: "screenshots/wardrobe-open.png" });
 await w.getByRole("button", { name: "Close the doors" }).click(); await w.waitForTimeout(700); await w.screenshot({ path: "screenshots/wardrobe-mid.png" });
 await w.waitForTimeout(1300); await w.screenshot({ path: "screenshots/wardrobe-closed.png" });
 
-// Front banner: changes by itself, can be paused and chosen; the gallery moves by its arrows
-await p.goto(url); await p.mouse.move(1430, 500);
+// Front banner: changes by itself even under the pointer, carries on after a choice, stops when paused; the gallery moves by its arrows
+await p.goto(url); await p.mouse.move(900, 400);
 const shown = () => p.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent();
+const pictures = p.getByRole("group", { name: "Pictures" });
 const start = await shown(); await p.waitForTimeout(7000);
-ok("banner changes by itself", (await shown()) !== start);
-await p.getByRole("group", { name: "Pictures" }).getByRole("button", { name: "Bedrooms" }).click(); await p.mouse.move(1430, 500); await p.waitForTimeout(6500);
-ok("banner stays on a chosen picture", (await shown()) === "Bedrooms" && await p.getByRole("button", { name: "Play the pictures" }).isVisible());
+ok("banner changes by itself with the pointer on it", (await shown()) !== start);
+await pictures.getByRole("button", { name: "Bedrooms" }).click(); await p.waitForTimeout(3500); const held = await shown(); await p.waitForTimeout(3000);
+ok("banner holds a chosen picture, then carries on", held === "Bedrooms" && (await shown()) !== "Bedrooms");
+await pictures.getByRole("button", { name: "Pause the pictures" }).click(); const paused = await shown(); await p.waitForTimeout(6500);
+ok("banner stops when paused", (await shown()) === paused && await p.getByRole("button", { name: "Play the pictures" }).isVisible());
 const row = p.getByRole("list", { name: "Wardrobes, five ways" });
 await p.getByRole("button", { name: "Next: Wardrobes" }).click(); await p.waitForTimeout(1200);
 ok("gallery moves by its arrow", (await row.evaluate((e) => e.scrollLeft)) > 100);
