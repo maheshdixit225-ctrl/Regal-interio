@@ -70,7 +70,7 @@ export default function KitchensPage() {
         <Photo image={kitchens.storageImage} ratio="21 / 9" sizes="(min-width: 64rem) 75vw, 100vw" className="mt-10 -mr-[var(--margin)] lg:ml-[25%]" />
       </section>
 
-      <section className="wrap bg-gold py-12 text-oxblood-deep lg:py-18" aria-labelledby="shutters-title">
+      <section className="wrap bg-plaster py-12 lg:py-18" aria-labelledby="shutters-title">
         <h2 id="shutters-title" className="display text-section max-w-[12em]">{kitchens.shuttersHeading}</h2>
         <table className="mt-10 w-full text-left align-top max-lg:block lg:mt-16">
           <thead className="max-lg:sr-only">
@@ -78,7 +78,7 @@ export default function KitchensPage() {
           </thead>
           <tbody className="max-lg:block">
             {kitchens.shutters.map(([name, ...cells]) => (
-              <tr key={name} className="border-t border-oxblood-deep max-lg:block max-lg:py-5">
+              <tr key={name} className="border-t border-gold-ink max-lg:block max-lg:py-5">
                 <th scope="row" className="display text-sub pr-6 max-lg:mb-1 max-lg:block lg:w-1/5 lg:py-5">{name}</th>
                 {cells.map((cell, i) => (
                   <td key={cell} className="pr-6 align-middle max-lg:block lg:py-5">

@@ -39,18 +39,18 @@ export const rooms = [
     avoid: "A hanging light fixed before the table is placed. It should fall over the centre of the table.",
   },
   {
-    slug: "kitchen", name: "Kitchen", short: "Kitchen", image: images.kitchenWhite, plan: [0, 0, 290, 280], label: 130, main: true, href: "/kitchens",
+    slug: "kitchen", name: "Kitchen", short: "Kitchen", image: images.kitchenGlossy, position: "55% 60%", plan: [0, 0, 290, 280], label: 130, main: true, href: "/kitchens",
     sentence: "One of our two specialities, planned around how you cook and who cooks.",
     points: [
       ["Layouts", "L-shaped, U-shaped, parallel, island, G-shaped and straight."],
       ["Storage", "Masala drawers, tandem drawers, tall pull-outs, corner units and lofts."],
       ["Counter", "About 2 ft 10 in (860 mm) high, then adjusted to whoever cooks most."],
-      ["Finishes", "Laminate, acrylic, veneer, lacquer and glass."],
+      ["Finishes", "Laminate, acrylic, PU, veneer, lacquer and glass."],
     ],
     avoid: "Tiling before the electrical points are marked for the oven, chimney and purifier.",
   },
   {
-    slug: "pooja-room", name: "Pooja room", short: "Pooja", image: images.poojaJaali, plan: [0, 520, 180, 280],
+    slug: "pooja-room", name: "Pooja room", short: "Pooja", image: images.poojaRoom, position: "50% 62%", plan: [0, 520, 180, 280],
     sentence: "A quiet corner or a full room, made safe for a lamp that burns every day.",
     points: [
       ["Platform", "Stone or solid surface, which shrugs off oil, kumkum and heat. Wood close to a flame needs a metal or stone tray."],

@@ -12,7 +12,7 @@ Before any design or copy work, read `BRIEF.md` (local, not in git). Its "Curren
 - The scale is compact because the client found it too big. Do not enlarge type, padding or controls.
 - Never invent facts, reviews, prices, projects or services. Unknown facts stay `TODO` in `content/site.js`, which hides them, and are listed in `CONTENT-NEEDED.md`.
 - The main action is always labelled "Book a consultation". The gold side tab says "Enquire now".
-- The door opens on every load and reload. The pop-up form opens once on load, never when moving between pages or after a request is sent.
+- The door opens on every load and reload. On wide screens the home page has the form in its banner and no pop-up. Everywhere else the pop-up form opens once on load, never when moving between pages or after a request is sent.
 - Follow the banned list of layouts and words in `BRIEF.md` section 5.
 
 ## Where things are

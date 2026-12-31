@@ -44,7 +44,8 @@ await p.locator("#questions summary").nth(1).focus(); await p.keyboard.press("En
 ok("question opens by keyboard", await p.locator("#questions details").nth(1).evaluate((d) => d.open));
 
 // Short form, empty then unsendable
-await p.locator("form").getByRole("button", { name: "Book a consultation" }).click();
+const lower = (page) => page.getByRole("region", { name: "Tell us about your home" }); // the form at the foot of the page
+await lower(p).getByRole("button", { name: "Book a consultation" }).click();
 await p.waitForTimeout(200); // focus moves on the next frame
 ok("empty form shows errors and moves focus", (await p.getByText("Please choose at least one.").isVisible()) && (await p.evaluate(() => document.activeElement.name)) === "needs");
 const fillShort = async (page) => {
@@ -59,9 +60,9 @@ const answer = (page, status, body) => page.route("https://api.web3forms.com/**"
   return status ? r.fulfill({ status, json: body }) : r.abort();
 });
 for (const [status, words] of [[400, "it has not reached us"], [429, "Too many requests"], [0, "could not confirm"]]) {
-  const f = await fresh(); await answer(f, status, { success: false }); await f.goto(url); await fillShort(f);
+  const f = await fresh(); await answer(f, status, { success: false }); await f.goto(url); await fillShort(lower(f));
   await f.getByText(words).waitFor({ timeout: 15000 });
-  ok(`form answer ${status || "none"}: honest message, answers kept`, (await f.getByLabel("Name").inputValue()) === "Test Person" && await f.getByRole("checkbox", { name: "Wardrobe" }).isChecked());
+  ok(`form answer ${status || "none"}: honest message, answers kept`, (await lower(f).getByLabel("Name").inputValue()) === "Test Person" && await lower(f).getByRole("checkbox", { name: "Wardrobe" }).isChecked());
   await f.context().close();
 }
 
@@ -93,14 +94,19 @@ const last = sent.at(-1);
 ok("form accepted: success shown, all details sent", last.name === "Asha" && last.City === "Jaipur" && last["PIN code"] === "302001" && last.Needs === "Full home, Other rooms" && last.Phone === "+91 98765 43210" && last.Home === "Villa" && last.Notes === "Loft over the door" && !!last.access_key);
 const before = sent.length;
 const trap = await fresh(); await answer(trap, 200, { success: true }); await trap.goto(url);
-await trap.locator("[name=botcheck]").evaluate((e) => (e.checked = true)); await fillShort(trap);
+await lower(trap).locator("[name=botcheck]").evaluate((e) => (e.checked = true)); await fillShort(lower(trap));
 await trap.getByText("it has not reached us").waitFor({ timeout: 15000 });
 ok("honeypot stops the request", sent.length === before);
 
+// Banner: on wide screens its own form is used and the pop-up does not cover the pictures
+const h1 = await fresh({ popup: true }); await answer(h1, 200, { success: true }); await h1.goto(url); await h1.waitForTimeout(4000);
+const banner = h1.getByRole("region", { name: "Rooms worth the threshold." }), covered = await h1.locator("dialog[open]").count();
+await fillShort(banner); await banner.getByText("Your request has reached us").waitFor();
+ok("banner form sends, and no pop-up covers the banner", covered === 0 && sent.at(-1).name === "Test Person");
 // Pop-up: opens on load and on reload, not when moving between pages; closes by keyboard; the tab reopens it
 for (const [width, height] of [[1440, 900], [390, 844]]) {
-  const q = await fresh({ popup: true, viewport: { width, height } }); await answer(q, 200, { success: true }); await q.goto(url);
-  const box = q.getByRole("dialog", { name: "Tell us about your home" });
+  const q = await fresh({ popup: true, viewport: { width, height } }); await answer(q, 200, { success: true }); await q.goto(width > 1000 ? `${url}/kitchens` : url);
+  const box = q.getByRole("dialog", { name: "Your dream interior is just a click away" });
   await box.waitFor({ timeout: 6000 }); await q.waitForTimeout(400); await q.screenshot({ path: `screenshots/popup-${width}.png` });
   await q.keyboard.press("Escape"); const closed = !(await box.isVisible());
   await q.locator("footer").getByRole("link", { name: "The studio" }).click(); await q.waitForURL("**/studio"); await q.waitForTimeout(3300);
@@ -141,7 +147,7 @@ await pictures.getByRole("button", { name: "Bedrooms" }).click(); await p.waitFo
 ok("banner holds a chosen picture, then carries on", held === "Bedrooms" && (await shown()) !== "Bedrooms");
 await pictures.getByRole("button", { name: "Pause the pictures" }).click(); const paused = await shown(); await p.waitForTimeout(6500);
 ok("banner stops when paused", (await shown()) === paused && await p.getByRole("button", { name: "Play the pictures" }).isVisible());
-const behind = await fresh({ popup: true }); await behind.goto(url); await behind.locator("dialog[open]").waitFor();
+const behind = await fresh({ popup: true }); await behind.goto(url); await behind.getByRole("link", { name: "Enquire now" }).click(); await behind.locator("dialog[open]").waitFor();
 const first = await behind.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent(); await behind.waitForTimeout(5000);
 ok("banner keeps changing behind the pop-up", (await behind.locator('[aria-label="Pictures"] [aria-pressed="true"]').textContent()) !== first && await behind.locator("dialog[open]").isVisible());
 const row = p.getByRole("list", { name: "Wardrobes, five ways" });
@@ -152,7 +158,7 @@ await row.evaluate((e) => e.scrollTo({ left: 0, behavior: "instant" }));
 await p.getByRole("button", { name: "Next: Wardrobes" }).click(); await p.waitForTimeout(1200);
 ok("gallery moves by its arrow", (await row.evaluate((e) => e.scrollLeft)) > 100);
 for (const [width, height] of [[320, 568], [360, 560], [375, 553], [390, 664], [768, 1024], [1024, 600], [1366, 600], [1440, 900]]) {
-  const small = await fresh({ popup: true, viewport: { width, height } }); await answer(small, 400, { success: false }); await small.goto(url);
+  const small = await fresh({ popup: true, viewport: { width, height } }); await answer(small, 400, { success: false }); await small.goto(width > 1000 ? `${url}/kitchens` : url);
   const box = small.getByRole("dialog"); await box.waitFor({ timeout: 6000 }); await small.waitForTimeout(600);
   const over = () => box.evaluate((e) => Math.max(e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth));
   const book = box.getByRole("button", { name: "Book a consultation" });

@@ -43,10 +43,11 @@ export const kitchens = {
   ],
   storageImage: images.kitchenLit,
 
-  shuttersHeading: "Five shutter finishes, compared",
+  shuttersHeading: "Six shutter finishes, compared",
   shutters: [
     ["Laminate", "Matt, textured or wood-look", "The easiest. Takes knocks and daily wiping.", "Every cabinet, and homes with children"],
     ["Acrylic", "Deep, even gloss", "Easy to wipe, though fingerprints show.", "Small kitchens that need more light"],
+    ["PU", "Painted in any shade, matt or gloss", "Moderate. Use a soft cloth, as it can scratch.", "Grooved, moulded or curved fronts"],
     ["Veneer", "Real wood grain", "Moderate. Keep it dry and out of strong sun.", "Tall units, away from the sink"],
     ["Lacquer", "Smooth colour with no visible edge", "Moderate. Chips can be repaired and repainted.", "Islands and plain fronts"],
     ["Glass", "Clear, fluted or back-painted", "Easy, but wipe it often.", "Crockery units"],

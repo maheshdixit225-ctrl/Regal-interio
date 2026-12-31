@@ -126,6 +126,14 @@ export default function EnquiryForm({ long = false, needs = [], direct = true, c
     setState({ status, name: values.name, phone: values.phone });
   };
 
+  if (state.status === "sent" && compact) {
+    return (
+      <div ref={message} tabIndex={-1} className={styles.sent} role="status">
+        <p className="display text-sub text-oxblood">Thank you, {state.name}.</p>
+        <p>Your request has reached us. We will call you on {state.phone} to fix a time for the consultation.</p>
+      </div>
+    );
+  }
   if (state.status === "sent") {
     return (
       <div ref={message} tabIndex={-1} className={styles.sent} role="status">

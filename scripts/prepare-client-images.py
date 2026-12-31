@@ -1,4 +1,4 @@
-# Prepares the pictures the client sent on 30 December 2026. Usage: python scripts/prepare-client-images.py SOURCES
+# Prepares the pictures the client sent on 30 and 31 December 2026. Usage: python scripts/prepare-client-images.py SOURCES
 # They are only 513 to 1080 px wide, so they are never enlarged. Brand marks on props are covered with the surface beside them.
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageStat
@@ -21,6 +21,11 @@ jobs = {
     "client-dining-globe-lamp": ("16.png", (0, 0, 736, 1104), []),
     "client-walk-in-island": ("21.png", (0, 0, 1080, 934), []),
     "client-walk-in-mirror": ("22.png", (0, 0, 1080, 936), []),
+    "client-pooja-room": ("25.png", (0, 0, 736, 1104), []),
+    "client-kitchen-glossy": ("26.png", (12, 0, 1068, 1036), []),  # these two had a white frame
+    "client-kitchen-two-colours": ("28.png", (10, 0, 1066, 1001), []),
+    "client-kitchen-classic": ("27.png", (0, 0, 736, 1104), []),
+    "client-studio": ("30.png", (0, 0, 1080, 1070), []),
     "client-vanity": ("17.png", (0, 0, 736, 736), [((103, 345, 118, 354), None), ((142, 333, 160, 341), None)]),
     "client-children-balloons": ("18.png", (0, 0, 736, 736), []),
     "client-children-twin": ("19.png", (0, 0, 735, 1105), []),

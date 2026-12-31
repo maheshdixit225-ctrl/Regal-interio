@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { hero } from "@/content/home";
+import { hero, slogan } from "@/content/home";
 import { consultation } from "@/content/site";
+import EnquiryForm from "./EnquiryForm";
 import styles from "./Hero.module.css";
 import { Leaf } from "./Threshold";
 import { useAutoplay } from "./useAutoplay";
@@ -48,7 +49,7 @@ export default function Hero() {
       </div>
 
       <div className={styles.panel}>
-        <h1 id="hero-title" className="display text-[clamp(2.375rem,4vw,4rem)] leading-none">{hero.headline}</h1>
+        <h1 id="hero-title" className="display text-[clamp(2.375rem,3.2vw,3rem)] leading-none">{hero.headline}</h1>
         <div className={styles.captions}>
           {slides.map(({ name, text, href, link }, i) => (
             <p key={name} data-current={i === current || undefined}>
@@ -56,7 +57,7 @@ export default function Hero() {
             </p>
           ))}
         </div>
-        <Link href={consultation.href} className="button">{consultation.label}</Link>
+        <Link href={consultation.href} className={`button ${styles.book}`}>{consultation.label}</Link>
         <div className={styles.controls} role="group" aria-label="Pictures">
           {slides.map(({ name }, i) => (
             <button key={name} type="button" aria-pressed={i === current} onClick={() => go(i)}>{name}</button>
@@ -65,6 +66,12 @@ export default function Hero() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={auto.playing ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z"} /></svg>
           </button>
         </div>
+      </div>
+
+      {/* Wide screens only: on a phone the pop-up brings the same form */}
+      <div className={styles.enquiry} data-banner-form>
+        <h2 className="display text-sub text-oxblood">{slogan}</h2>
+        <EnquiryForm direct={false} compact />
       </div>
     </section>
   );

@@ -109,21 +109,49 @@
   stroke-width: 2;
 }
 
+.enquiry {
+  display: none;
+}
+
 @media (min-width: 64rem) {
   .hero {
     position: relative;
   }
   .pictures {
     --door-h: 80svh;
-    height: clamp(520px, calc(100svh - var(--header-h) - var(--bar-h)), 900px);
+    height: clamp(580px, calc(100svh - var(--header-h) - var(--bar-h)), 900px);
   }
   .panel {
     position: absolute;
     left: var(--margin);
     bottom: 0;
-    width: 460px;
-    gap: 18px;
-    padding: 30px 32px 20px;
+    width: 400px;
+    gap: 12px;
+    padding: 22px 26px 12px;
+  }
+  .book {
+    display: none; /* the form stands beside it */
+  }
+  .enquiry {
+    position: absolute;
+    right: max(var(--margin), 84px); /* clear of the Enquire tab and the WhatsApp button */
+    top: 50%;
+    display: grid;
+    gap: 12px;
+    width: 372px;
+    padding: 18px 24px 16px;
+    border-top: 6px solid var(--color-gold);
+    background: var(--color-cream);
+    transform: translateY(-50%);
+  }
+}
+/* Short laptop screens: the form starts at the top, so its button is in view */
+@media (min-width: 64rem) and (max-height: 760px) {
+  .enquiry {
+    top: 10px;
+    gap: 8px;
+    padding-block: 12px;
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

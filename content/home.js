@@ -10,15 +10,18 @@ export const hero = {
   ],
 };
 
+// The client's own slogan (31 December 2026), over the form in the banner and in the pop-up
+export const slogan = "Your dream interior is just a click away";
+
 export const kitchenGallery = {
   heading: "Kitchens for every kind of cook",
   lead: "Five looks to start from. Each is drawn again for your room.",
   items: [
     { name: "Olive and brass", image: images.kitchenOlive, position: "50% 45%", text: "Panelled doors in one soft colour, with a lit glass cabinet in the corner." },
     { name: "Charcoal, with an island", image: images.kitchenCharcoal, position: "55% 50%", text: "Dark fronts, pale stone and light behind the glass." },
-    { name: "White and marble", image: images.kitchenWhite, position: "70% 50%", text: "Plain fronts without fuss, warmed by a wood floor." },
-    { name: "Classic", image: images.kitchenClassic, text: "Mouldings, glass cabinets and a place for every appliance." },
-    { name: "Two colours", image: images.kitchenTeal, position: "45% 50%", text: "Pale units above, a stronger colour below." },
+    { name: "Glossy with marble", image: images.kitchenGlossy, position: "55% 50%", text: "Shining fronts, a marble top and light under the wall units." },
+    { name: "Classic", image: images.kitchenCream, position: "50% 70%", text: "Panelled doors, a carved island and a stone top." },
+    { name: "Two colours", image: images.kitchenTwoColours, position: "45% 50%", text: "Matt grey above, warm wood grain below." },
   ],
 };
 

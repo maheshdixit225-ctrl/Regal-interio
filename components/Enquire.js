@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { slogan } from "@/content/home";
 import { images } from "@/content/images";
 import { contactLinks } from "@/content/site";
 import styles from "./Enquire.module.css";
@@ -26,7 +27,9 @@ export default function Enquire() {
     const timer = setTimeout(() => {
       let enquired = false;
       try { enquired = sessionStorage.getItem("enquired") === "1"; } catch {}
-      const busy = document.querySelector("dialog[open]") || document.activeElement?.closest("form");
+      // On wide screens the home page has the form in its banner, and nothing should cover the pictures
+      const inBanner = document.querySelector("[data-banner-form]")?.offsetWidth > 0;
+      const busy = inBanner || document.querySelector("dialog[open]") || document.activeElement?.closest("form");
       if (!enquired && !busy && !["/contact", "/privacy"].includes(window.location.pathname)) show();
     }, 2800);
     return () => clearTimeout(timer);
@@ -53,7 +56,7 @@ export default function Enquire() {
               <button type="button" className={styles.close} aria-label="Close the form" onClick={() => dialog.current.close()}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
               </button>
-              <h2 id="enquire-title" className="display text-sub text-oxblood">Tell us about your home</h2>
+              <h2 id="enquire-title" className="display text-sub text-oxblood">{slogan}</h2>
               <p className={styles.lead}>Leave your number and we will call you to arrange a consultation.</p>
               <EnquiryForm direct={false} compact />
             </div>
